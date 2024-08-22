@@ -1,0 +1,26 @@
+{
+    "name": "@durachok/transport",
+    "version": "1.0.0",
+    "description": "Transport and communication utilities for Durachok",
+    "main": "dist/index.js",
+    "types": "dist/index.d.ts",
+    "scripts": {
+        "prepare": "npm run build",
+        "build": "tsc --declaration",
+        "lint": "tsc --noEmit",
+        "fmt": "prettier --write ."
+    },
+    "repository": "https://github.com/s1mp0l/durak-mono.git",
+    "author": "s1mp0l",
+    "license": "MIT",
+    "dependencies": {
+        "buffer": "^6.0.3",
+        "zod": "^3.0.0"
+    },
+    "devDependencies": {
+        "@trivago/prettier-plugin-sort-imports": "^4.3.0",
+        "@types/node": "^20.14.10",
+        "prettier": "^3.3.3",
+        "typescript": "^5.5.3"
+    }
+}
