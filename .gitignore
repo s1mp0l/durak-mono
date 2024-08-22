@@ -1,12 +1,12 @@
 # Editor configs
-
+.idea/
 .vscode/
 
 # Node installations
 
 node_modules/
 .turbo
-.idea/
+
 
 # Old sources
 
