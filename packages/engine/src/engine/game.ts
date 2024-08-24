@@ -1,16 +1,11 @@
-import {
-    Card,
-    GameState,
-    Player,
-    PlayerGameState,
-} from "@durachok/transport/src/schemas/game";
+import {Card, GameState, Player, PlayerGameState,} from "@durachok/transport/src/schemas/game";
 
-import { getRandomKey, shuffleArray } from "../utils";
-import { cardFromString, generateCardDeck } from "./card";
-import { TableSize } from "./consts";
+import {getRandomKey, shuffleArray} from "../utils";
+import {cardFromString, generateCardDeck} from "./card";
+import {TableSize} from "./consts";
 import GameInitError from "./errors/GameInitError";
 import InvalidGameState from "./errors/InvalidGameState";
-import { History, HistoryState } from "./history";
+import {History, HistoryState} from "./history";
 
 /** Options for the game. */
 export type GameSettings = {
@@ -295,7 +290,7 @@ export class Game {
 
         if (hasVictory) {
             // Add history entry for the victory
-            this.history.addEntry({ type: "victory" });
+            this.history.addEntry({type: "victory"});
         } else {
             // since it's a new round, we need to create a new node.
             this.history.createNode({
@@ -462,7 +457,7 @@ export class Game {
                 this.victory = true;
 
                 // Add history entry for the victory
-                this.history.addEntry({ type: "victory" });
+                this.history.addEntry({type: "victory"});
             }
         }
 
@@ -572,7 +567,7 @@ export class Game {
             defendingPlayer.deck.length === 0 ||
             (this.tableTop.size === this.getCoveredCount() &&
                 this.getAttackingPlayers().every(
-                    ([n, player]) => player.turned,
+                    ([_, player]) => player.turned,
                 ) &&
                 oldTableNumerics.size === newTableNumerics.size) ||
             (this.tableTop.size === 4 &&
@@ -596,7 +591,7 @@ export class Game {
                 oldTableNumerics.size !== newTableNumerics.size &&
                 this.tableTop.size < 6
             ) {
-                this.getActivePlayers().forEach(([name, player]) => {
+                this.getActivePlayers().forEach(([_, player]) => {
                     player.turned = false;
                 });
             }
@@ -670,7 +665,7 @@ export class Game {
             .findAction("forfeit");
 
         if (forfeitDeclarations.find((action) => action.player === name)) {
-            this.history.addEntry({ type: "forfeit", player: name });
+            this.history.addEntry({type: "forfeit", player: name});
         }
 
         // If this is the attacking player, set everyone's 'canAttack' (except defending)
@@ -690,7 +685,7 @@ export class Game {
             });
         }
 
-        if (this.getActivePlayers().every(([name, player]) => player.turned)) {
+        if (this.getActivePlayers().every(([_, player]) => player.turned)) {
             return this.finaliseRound();
         }
 
@@ -861,13 +856,13 @@ export class Game {
      * */
     private getActivePlayers(): [string, Player][] {
         return Array.from(this.players.entries()).filter(
-            ([name, player]) => !player.out,
+            ([_, player]) => !player.out,
         );
     }
 
     private getAttackingPlayers(): [string, Player][] {
         return this.getActivePlayers().filter(
-            ([name, player]) => player.action !== "defend",
+            ([_, player]) => player.action !== "defend",
         );
     }
 
@@ -965,7 +960,7 @@ export class Game {
         if (
             this.tableTop.size === 6 ||
             this.tableTop.size - this.getCoveredCount() + 1 >
-                defender.deck.length
+            defender.deck.length
         ) {
             throw new InvalidGameState(
                 "Player doesn't have enough cards to cover attack.",
@@ -984,7 +979,7 @@ export class Game {
         player.deck.splice(player.deck.indexOf(card), 1);
 
         // Add history entry for the place
-        this.history.addEntry({ type: "place", card, player: name });
+        this.history.addEntry({type: "place", card, player: name});
     }
 
     /**
@@ -1050,7 +1045,7 @@ export class Game {
      *
      * @param {String} playerName - The name of the player to generate state for
      * */
-    public getStateForPlayer(playerName: string): PlayerGameState {
+    public getStateForPlayer(playerName: string): PlayerGameState & Player {
         const player = this.getPlayer(playerName);
         const playerOrder = this.getPlayerOrderFrom(playerName);
 
@@ -1071,13 +1066,13 @@ export class Game {
                     // allow players who are out of the game to view player decks
                     deck: player.out
                         ? {
-                              type: "visible",
-                              cards: other.deck,
-                          }
+                            type: "visible",
+                            cards: other.deck,
+                        }
                         : {
-                              type: "hidden",
-                              size: other.deck.length,
-                          },
+                            type: "hidden",
+                            size: other.deck.length,
+                        },
                 };
             }),
         };

@@ -3,6 +3,7 @@ import { bottomTabsConfig } from "@/app/layout/Tabs.ts";
 import { Link } from "@/shared/components/Link/Link.tsx";
 import { FixedLayout, Tabbar } from "@telegram-apps/telegram-ui";
 import { Outlet } from "react-router-dom";
+import { UserAvatar } from "@/shared/components/UserAvatar/UserAvatar.tsx";
 
 export const Layout: FC = () => {
   const [currentTab, setCurrentTab] = useState(bottomTabsConfig[0].id);
@@ -10,10 +11,12 @@ export const Layout: FC = () => {
   return (
     <>
       {/* TODO DROP */}
-      <FixedLayout vertical={"top"} style={{ padding: 16, display: "flex", justifyContent: "flex-end" }}>
-        <Link key={"demo"} to={"/demo"}>
+      <FixedLayout vertical={"top"} style={{ padding: 16, display: "flex", justifyContent: "space-between" }}>
+        <Link to={"/demo"}>
           {"TMA Demo"}
         </Link>
+
+        <UserAvatar withUsername />
       </FixedLayout>
 
       <Outlet />

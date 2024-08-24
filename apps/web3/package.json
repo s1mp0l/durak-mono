@@ -14,6 +14,8 @@
     "predeploy": "npm run build"
   },
   "dependencies": {
+    "@durachok/transport": "file:./../../packages/transport",
+    "@durachok/engine": "file:./../../packages/engine",
     "@telegram-apps/react-router-integration": "^1.0.0",
     "@telegram-apps/sdk-react": "^1.0.0",
     "@telegram-apps/telegram-ui": "^2.1.5",

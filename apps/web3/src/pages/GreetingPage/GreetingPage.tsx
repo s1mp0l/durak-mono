@@ -1,10 +1,10 @@
 import { memo } from "react";
-import { FixedLayout, Image } from "@telegram-apps/telegram-ui";
-import greetImage from "../../../assets/greeting.png";
+import { FixedLayout } from "@telegram-apps/telegram-ui";
+import s from "./GreetingPage.module.css";
 
 const GreetingPage = memo(() => (
-  <FixedLayout vertical={"top"} height={100} style={{}}>
-    <Image src={greetImage} size={96} />
+  <FixedLayout vertical={"top"} className={s.container}>
+    <div className={s.image} />
   </FixedLayout>
 ));
 GreetingPage.displayName = "GreetingPage";

@@ -331,6 +331,12 @@ importers:
 
   apps/web3:
     dependencies:
+      '@durachok/engine':
+        specifier: file:./../../packages/engine
+        version: link:../../packages/engine
+      '@durachok/transport':
+        specifier: file:./../../packages/transport
+        version: link:../../packages/transport
       '@telegram-apps/react-router-integration':
         specifier: ^1.0.0
         version: 1.0.1(@telegram-apps/sdk@1.1.3)(@types/react@18.3.3)(react-router-dom@6.26.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react@18.3.1)

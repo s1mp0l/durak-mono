@@ -34,6 +34,7 @@ module.exports = {
     "react-hooks",
   ],
   rules: {
+    "react/prop-types": 0,
     "react/react-in-jsx-scope": 0,
     "array-bracket-spacing": [2, "never"],
     "array-element-newline": [2, "consistent"],
