@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.0.1",
   "type": "module",
-  "homepage": "https://s1mp0l.github.io/reactjs-template",
+  "homepage": "https://s1mp0l.github.io/durak-mono",
   "scripts": {
     "deploy": "gh-pages -d dist",
     "dev": "vite",
