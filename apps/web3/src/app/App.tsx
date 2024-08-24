@@ -46,15 +46,15 @@ export const App: FC = () => {
       appearance={miniApp.isDark ? "dark" : "light"}
       platform={["macos", "ios"].includes(lp.platform) ? "ios" : "base"}
     >
-      <Layout>
-        <Router location={location} navigator={reactNavigator}>
-          <Routes>
+      <Router location={location} navigator={reactNavigator}>
+        <Routes>
+          <Route path={"/"} element={<Layout />}>
             {routes.map((route) => <Route key={route.path} {...route} />)}
 
-            <Route path={"*"} element={<Navigate to={"/"} />} />
-          </Routes>
-        </Router>
-      </Layout>
+            <Route path={"*"} element={<Navigate to={"/greeting"} />} />
+          </Route>
+        </Routes>
+      </Router>
     </AppRoot>
   );
 };

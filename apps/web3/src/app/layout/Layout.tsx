@@ -1,13 +1,22 @@
-import { createElement, FC, PropsWithChildren, useState } from "react";
-import { Tabbar } from "@telegram-apps/telegram-ui";
+import { createElement, FC, useState } from "react";
 import { bottomTabsConfig } from "@/app/layout/Tabs.ts";
+import { Link } from "@/shared/components/Link/Link.tsx";
+import { FixedLayout, Tabbar } from "@telegram-apps/telegram-ui";
+import { Outlet } from "react-router-dom";
 
-export const Layout: FC<PropsWithChildren> = ({ children }) => {
+export const Layout: FC = () => {
   const [currentTab, setCurrentTab] = useState(bottomTabsConfig[0].id);
 
   return (
     <>
-      {children}
+      {/* TODO DROP */}
+      <FixedLayout vertical={"top"} style={{ padding: 16, display: "flex", justifyContent: "flex-end" }}>
+        <Link key={"demo"} to={"/demo"}>
+          {"TMA Demo"}
+        </Link>
+      </FixedLayout>
+
+      <Outlet />
 
       <Tabbar>
         {
@@ -15,6 +24,7 @@ export const Layout: FC<PropsWithChildren> = ({ children }) => {
             id,
             text,
             icon,
+            to,
           }) => (
             <Tabbar.Item
               key={id}
@@ -22,7 +32,9 @@ export const Layout: FC<PropsWithChildren> = ({ children }) => {
               selected={id === currentTab}
               onClick={() => setCurrentTab(id)}
             >
-              {createElement(icon)}
+              <Link to={to}>
+                {createElement(icon)}
+              </Link>
             </Tabbar.Item>
           ),
           )

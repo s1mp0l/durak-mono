@@ -5,6 +5,7 @@ interface IBottomTabItem {
   id: number;
   icon: TComponent;
   text: string;
+  to: string;
 }
 
 export const bottomTabsConfig: IBottomTabItem[] = [
@@ -12,15 +13,18 @@ export const bottomTabsConfig: IBottomTabItem[] = [
     id: 1,
     icon: TonIcon,
     text: "Home",
+    to: "/",
   },
   {
-    id: 1,
+    id: 2,
     icon: TonIcon,
     text: "Game",
+    to: "/game",
   },
   {
-    id: 1,
+    id: 3,
     icon: TonIcon,
     text: "Profile",
+    to: "/profile",
   },
 ];
