@@ -1,5 +1,5 @@
 .container {
-  height: var(--tg-viewport-height);
+  height: var(--tg-full-height);
   width: 100%;
   display: flex;
   align-items: center;
