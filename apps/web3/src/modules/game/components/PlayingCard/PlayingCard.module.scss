@@ -1,0 +1,17 @@
+.playingCard {
+  bottom: 0;
+  transition: bottom ease-in-out 0.1s;
+
+  $n: 10;
+  @for $i from 1 through $n {
+    &:nth-child(#{$i}) {
+      position: absolute;
+      left: 10% * $i;
+      transform: rotate(-45deg + (15deg * $i));
+    }
+  }
+
+  &:hover, &:active {
+    bottom: 10px;
+  }
+}

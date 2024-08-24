@@ -14,8 +14,8 @@
     "predeploy": "npm run build"
   },
   "dependencies": {
-    "@durachok/transport": "file:./../../packages/transport",
     "@durachok/engine": "file:./../../packages/engine",
+    "@durachok/transport": "file:./../../packages/transport",
     "@telegram-apps/react-router-integration": "^1.0.0",
     "@telegram-apps/sdk-react": "^1.0.0",
     "@telegram-apps/telegram-ui": "^2.1.5",
@@ -23,7 +23,9 @@
     "eruda": "^3.0.1",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
-    "react-router-dom": "^6.23.0"
+    "react-router-dom": "^6.23.0",
+    "sass": "^1.77.8",
+    "scss": "^0.2.4"
   },
   "devDependencies": {
     "@eslint/js": "^9.2.0",

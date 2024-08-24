@@ -1,4 +1,5 @@
 import { memo } from "react";
+import s from "./PlayingCard.module.scss";
 
 interface IPlayingCardProps {
   cardString: string;
@@ -17,7 +18,11 @@ const PlayingCard = memo<IPlayingCardProps>(({
   const cardImageSrc = isBackSide ? cardBackSrc : getCardImageSrc(cardString);
 
   return (
-    <img src={cardImageSrc} alt={cardString} />
+    <img
+      className={s.playingCard}
+      src={cardImageSrc}
+      alt={cardString}
+    />
   );
 });
 PlayingCard.displayName = "PlayingCard";
