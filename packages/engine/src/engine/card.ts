@@ -1,6 +1,6 @@
-import { Card } from "@durachok/transport/src/schemas/game";
+import type {Card} from "@durachok/transport/src/schemas/game";
 
-import { CardNumerics, CardSuits } from "./consts";
+import {CardNumerics, CardSuits} from "./consts";
 
 /**
  * Converts the card to a string.
