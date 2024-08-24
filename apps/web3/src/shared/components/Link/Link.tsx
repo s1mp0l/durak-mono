@@ -1,8 +1,8 @@
-import { classNames, useUtils } from '@telegram-apps/sdk-react';
-import { type FC, type MouseEventHandler, useCallback } from 'react';
-import { Link as RouterLink, type LinkProps } from 'react-router-dom';
+import { classNames, useUtils } from "@telegram-apps/sdk-react";
+import { type FC, type MouseEventHandler, useCallback } from "react";
+import { Link as RouterLink, type LinkProps } from "react-router-dom";
 
-import './Link.css';
+import "./Link.css";
 
 export const Link: FC<LinkProps> = ({
   className,
@@ -18,17 +18,17 @@ export const Link: FC<LinkProps> = ({
     // Compute if target path is external. In this case we would like to open link using
     // TMA method.
     let path: string;
-    if (typeof to === 'string') {
+    if (typeof to === "string") {
       path = to;
     } else {
-      const { search = '', pathname = '', hash = '' } = to;
+      const { search = "", pathname = "", hash = "" } = to;
       path = `${pathname}?${search}#${hash}`;
     }
 
     const targetUrl = new URL(path, window.location.toString());
     const currentUrl = new URL(window.location.toString());
-    const isExternal = targetUrl.protocol !== currentUrl.protocol
-      || targetUrl.host !== currentUrl.host;
+    const isExternal = targetUrl.protocol !== currentUrl.protocol ||
+      targetUrl.host !== currentUrl.host;
 
     if (isExternal) {
       e.preventDefault();
@@ -41,7 +41,7 @@ export const Link: FC<LinkProps> = ({
       {...rest}
       to={to}
       onClick={onClick}
-      className={classNames(className, 'link')}
+      className={classNames(className, "link")}
     />
   );
 };

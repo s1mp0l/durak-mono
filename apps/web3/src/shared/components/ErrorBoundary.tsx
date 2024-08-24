@@ -4,7 +4,7 @@ import {
   type GetDerivedStateFromError,
   type PropsWithChildren,
   type ReactNode,
-} from 'react';
+} from "react";
 
 export interface ErrorBoundaryProps extends PropsWithChildren {
   fallback?: ReactNode | ComponentType<{ error: unknown }>;
@@ -17,8 +17,8 @@ interface ErrorBoundaryState {
 export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
   state: ErrorBoundaryState = {};
 
-  // eslint-disable-next-line max-len
-  static getDerivedStateFromError: GetDerivedStateFromError<ErrorBoundaryProps, ErrorBoundaryState> = (error) => ({ error });
+  static getDerivedStateFromError: GetDerivedStateFromError<ErrorBoundaryProps, ErrorBoundaryState> =
+    (error) => ({ error });
 
   componentDidCatch(error: Error) {
     this.setState({ error });
@@ -35,8 +35,9 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
       },
     } = this;
 
-    return 'error' in this.state
-      ? typeof Fallback === 'function'
+    // eslint-disable-next-line no-nested-ternary
+    return "error" in this.state
+      ? typeof Fallback === "function"
         ? <Fallback error={error} />
         : Fallback
       : children;

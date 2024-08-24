@@ -1,8 +1,8 @@
-import { useThemeParams } from '@telegram-apps/sdk-react';
-import type { FC } from 'react';
-import { List } from '@telegram-apps/telegram-ui';
+import { useThemeParams } from "@telegram-apps/sdk-react";
+import type { FC } from "react";
+import { List } from "@telegram-apps/telegram-ui";
 
-import { DisplayData } from '@/components/DisplayData/DisplayData.tsx';
+import { DisplayData } from "@/shared/components/DisplayData/DisplayData.tsx";
 
 export const ThemeParamsPage: FC = () => {
   const themeParams = useThemeParams();
@@ -16,7 +16,7 @@ export const ThemeParamsPage: FC = () => {
             .map(([title, value]) => ({
               title: title
                 .replace(/[A-Z]/g, (m) => `_${m.toLowerCase()}`)
-                .replace(/background/, 'bg'),
+                .replace(/background/, "bg"),
               value,
             }))
         }
