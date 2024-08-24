@@ -1,4 +1,4 @@
-import { TonIcon } from "@/shared/icons/Ton/TonIcon.tsx";
+import { TonIcon } from "@/shared/Ton/TonIcon.tsx";
 import { TComponent } from "@/shared/utils/types/TComponent.ts";
 
 interface IBottomTabItem {

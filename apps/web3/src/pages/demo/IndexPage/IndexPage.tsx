@@ -3,7 +3,7 @@ import type { FC } from "react";
 
 import { Link } from "@/shared/components/Link/Link.tsx";
 
-import tonSvg from "@/shared/icons/Ton/ton.svg";
+import tonSvg from "../../../../public/icons/ton.svg";
 
 export const IndexPage: FC = () => (
   <List>

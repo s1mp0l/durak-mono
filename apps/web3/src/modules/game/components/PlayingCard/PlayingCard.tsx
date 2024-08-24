@@ -1,5 +1,5 @@
 import { memo } from "react";
-import cardBack from "../../../../shared/icons/cards/back.svg";
+import cardBack from "../../../../../public/icons/cards/back.svg";
 
 interface IPlayingCardProps {
   cardString: string;
@@ -7,7 +7,7 @@ interface IPlayingCardProps {
 }
 
 const getCardImage = (cardString: string) =>
-  `src/shared/icons/cards/${cardString}.svg`;
+  `../../../../../public/icons/cards/${cardString}.svg`;
 
 const PlayingCard = memo<IPlayingCardProps>(({
   cardString,

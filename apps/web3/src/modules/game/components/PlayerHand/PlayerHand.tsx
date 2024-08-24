@@ -14,7 +14,6 @@ const PlayerHand = memo<IPlayerHandProps>(({
     {
       cards.map((cardString) => (
         <PlayingCard
-          isBackSide
           key={cardString}
           cardString={cardString}
         />
