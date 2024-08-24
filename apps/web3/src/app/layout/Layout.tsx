@@ -11,7 +11,10 @@ export const Layout: FC = () => {
   return (
     <>
       {/* TODO DROP */}
-      <FixedLayout vertical={"top"} style={{ padding: 16, display: "flex", justifyContent: "space-between" }}>
+      <FixedLayout
+        vertical={"top"}
+        style={{ padding: 16, display: "flex", justifyContent: "space-between" }}
+      >
         <Link to={"/demo"}>
           {"TMA Demo"}
         </Link>
@@ -21,7 +24,7 @@ export const Layout: FC = () => {
 
       <Outlet />
 
-      <Tabbar>
+      <Tabbar style={{ paddingBottom: 0 }}>
         {
           bottomTabsConfig.map(({
             id,
