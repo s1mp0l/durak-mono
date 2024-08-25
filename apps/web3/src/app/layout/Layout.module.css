@@ -1,0 +1,3 @@
+.tabBar {
+  padding-bottom: var(--tgui--safe_area_inset_bottom) !important;
+}

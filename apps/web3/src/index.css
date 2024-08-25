@@ -17,9 +17,7 @@
   --tg-viewport-height: 667px;
   --tg-viewport-width: 375px;
   --tg-viewport-stable-height: 667px;
-
-  --tg-full-height: calc(var(--tg-viewport-height) - env(safe-area-inset-bottom));
-
+  
   --default-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
   Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
   'Segoe UI Symbol';

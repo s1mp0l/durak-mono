@@ -4,6 +4,7 @@ import { Link } from "@/shared/components/Link/Link.tsx";
 import { FixedLayout, Tabbar } from "@telegram-apps/telegram-ui";
 import { Outlet } from "react-router-dom";
 import { UserAvatar } from "@/shared/components/UserAvatar/UserAvatar.tsx";
+import s from "./Layout.module.css";
 
 export const Layout: FC = () => {
   const [currentTab, setCurrentTab] = useState(bottomTabsConfig[0].id);
@@ -24,7 +25,7 @@ export const Layout: FC = () => {
 
       <Outlet />
 
-      <Tabbar style={{ paddingBottom: 0 }}>
+      <Tabbar className={s.tabBar}>
         {
           bottomTabsConfig.map(({
             id,
