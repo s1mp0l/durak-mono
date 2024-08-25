@@ -11,7 +11,7 @@
     }
   }
 
-  &:hover, &:active {
-    bottom: 10px;
+  &.selected {
+    bottom: 20px;
   }
 }
