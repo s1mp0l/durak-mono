@@ -4,6 +4,7 @@ import {
   bindThemeParamsCSSVars,
   bindViewportCSSVars,
   initNavigator,
+  initSwipeBehavior,
   useLaunchParams,
   useMiniApp,
   useThemeParams,
@@ -15,14 +16,13 @@ import { Navigate, Route, Router, Routes } from "react-router-dom";
 
 import { routes } from "@/app/navigation/routes.tsx";
 import { Layout } from "@/app/layout/Layout.tsx";
-import { getTelegramData } from "@telegram-apps/telegram-ui/dist/helpers/telegram";
 
 export const App: FC = () => {
   const lp = useLaunchParams();
   const miniApp = useMiniApp();
   const themeParams = useThemeParams();
   const viewport = useViewport();
-  const webApp = getTelegramData();
+  const [swipeBehavior] = initSwipeBehavior();
 
   useEffect(() => bindMiniAppCSSVars(miniApp, themeParams), [miniApp, themeParams]);
 
@@ -31,11 +31,10 @@ export const App: FC = () => {
   useEffect(() => viewport && bindViewportCSSVars(viewport), [viewport]);
 
   useEffect(() => {
-    async () => {
-      await webApp?.ready;
-      webApp?.disableVerticalSwipes();
-    };
-  }, [webApp]);
+    if (swipeBehavior.supports("enableVerticalSwipe")) {
+      swipeBehavior.enableVerticalSwipe();
+    }
+  }, []);
 
   // Create a new application navigator and attach it to the browser history, so it could modify
   // it and listen to its changes.

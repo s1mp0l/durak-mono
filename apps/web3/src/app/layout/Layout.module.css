@@ -3,7 +3,7 @@
   flex-direction: row !important;
   box-sizing: border-box;
   width: var(--tg-viewport-width);
-  padding: 12px 8px !important;
+  padding: 8px 8px calc(var(--tgui--safe_area_inset_bottom) + 8px) 8px !important;
   justify-content: space-evenly;
 }
 
