@@ -15,18 +15,22 @@ import { Navigate, Route, Router, Routes } from "react-router-dom";
 
 import { routes } from "@/app/navigation/routes.tsx";
 import { Layout } from "@/app/layout/Layout.tsx";
+import { getTelegramData } from "@telegram-apps/telegram-ui/dist/helpers/telegram";
 
 export const App: FC = () => {
   const lp = useLaunchParams();
   const miniApp = useMiniApp();
   const themeParams = useThemeParams();
   const viewport = useViewport();
+  const webApp = getTelegramData();
 
   useEffect(() => bindMiniAppCSSVars(miniApp, themeParams), [miniApp, themeParams]);
 
   useEffect(() => bindThemeParamsCSSVars(themeParams), [themeParams]);
 
   useEffect(() => viewport && bindViewportCSSVars(viewport), [viewport]);
+
+  useEffect(() => webApp?.disableVerticalSwipes(), [webApp]);
 
   // Create a new application navigator and attach it to the browser history, so it could modify
   // it and listen to its changes.

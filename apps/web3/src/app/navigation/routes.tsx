@@ -2,7 +2,6 @@ import type { ComponentType, JSX } from "react";
 import { GreetingPage } from "@/pages/GreetingPage/GreetingPage.tsx";
 import { IndexPage } from "@/pages/demo/IndexPage/IndexPage.tsx";
 import { GamePage } from "@/pages/GamePage/GamePage.tsx";
-import { ProfilePage } from "@/pages/ProfilePage/ProfilePage.tsx";
 import { InitDataPage } from "@/pages/demo/InitDataPage/InitDataPage.tsx";
 import { ThemeParamsPage } from "@/pages/demo/ThemeParamsPage/ThemeParamsPage.tsx";
 import { LaunchParamsPage } from "@/pages/demo/LaunchParamsPage/LaunchParamsPage.tsx";
@@ -19,9 +18,10 @@ interface Route {
 export const routes: Route[] = [
   { index: true, Component: GreetingPage },
   { path: "/game", Component: GamePage },
-  { path: "/profile", Component: ProfilePage },
+  // TODO CHANGE COMP
+  { path: "/profile", Component: IndexPage },
 
-  // DEMO TODO DROP
+  // TODO DROP
   { path: "/demo", Component: IndexPage },
   { path: "/demo/init-data", Component: InitDataPage, title: "Init Data" },
   { path: "/demo/theme-params", Component: ThemeParamsPage, title: "Theme Params" },

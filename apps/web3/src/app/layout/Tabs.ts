@@ -1,5 +1,8 @@
-import { TonIcon } from "@/shared/Ton/TonIcon.tsx";
 import { TComponent } from "@/shared/utils/types/TComponent.ts";
+import { HeartsIcon } from "@/shared/Icons/HeartsIcon/HeartsIcon.tsx";
+import { SpadesIcon } from "@/shared/Icons/SpadesIcon/SpadesIcon.tsx";
+import { DiamondsIcon } from "@/shared/Icons/DiamondsIcon/DiamondsIcon.tsx";
+import { ClubsIcon } from "@/shared/Icons/ClubsIcon/ClubsIcon.tsx";
 
 interface IBottomTabItem {
   id: number;
@@ -11,19 +14,25 @@ interface IBottomTabItem {
 export const bottomTabsConfig: IBottomTabItem[] = [
   {
     id: 1,
-    icon: TonIcon,
+    icon: HeartsIcon,
     text: "Home",
     to: "/",
   },
   {
     id: 2,
-    icon: TonIcon,
-    text: "Game",
+    icon: SpadesIcon,
+    text: "Play Online",
     to: "/game",
   },
   {
     id: 3,
-    icon: TonIcon,
+    icon: DiamondsIcon,
+    text: "Play Offline",
+    to: "/offline",
+  },
+  {
+    id: 4,
+    icon: ClubsIcon,
     text: "Profile",
     to: "/profile",
   },

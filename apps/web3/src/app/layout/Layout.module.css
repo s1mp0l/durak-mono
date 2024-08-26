@@ -1,0 +1,18 @@
+.tabBar {
+  box-sizing: border-box;
+  width: var(--tg-viewport-width);
+  padding: 12px 8px !important;
+  justify-content: space-evenly;
+}
+
+.tabBar .tab {
+  padding: 0 !important;
+
+  > div {
+    padding: 4px 0 !important;
+  }
+
+  span {
+    white-space: wrap;
+  }
+}

@@ -37,11 +37,5 @@ export const IndexPage: FC = () => (
         <Cell subtitle={"Telegram application palette information"}>{"Theme Parameters"}</Cell>
       </Link>
     </Section>
-
-    <Section>
-      <Cell>
-        {"DURAK"}
-      </Cell>
-    </Section>
   </List>
 );
