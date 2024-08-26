@@ -31,8 +31,8 @@ export const App: FC = () => {
   useEffect(() => viewport && bindViewportCSSVars(viewport), [viewport]);
 
   useEffect(() => {
-    if (swipeBehavior.supports("enableVerticalSwipe")) {
-      swipeBehavior.enableVerticalSwipe();
+    if (swipeBehavior.supports("disableVerticalSwipe")) {
+      swipeBehavior.disableVerticalSwipe();
     }
   }, [swipeBehavior]);
 
