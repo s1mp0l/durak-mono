@@ -27,5 +27,11 @@
 body {
   background: var(--tg-theme-secondary-bg-color, white);
   padding: 0;
+
+  height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
   margin: 0;
+  -webkit-overflow-scrolling: touch !important;
 }
