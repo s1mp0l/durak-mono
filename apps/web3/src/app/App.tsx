@@ -34,7 +34,7 @@ export const App: FC = () => {
     if (swipeBehavior.supports("enableVerticalSwipe")) {
       swipeBehavior.enableVerticalSwipe();
     }
-  }, []);
+  }, [swipeBehavior]);
 
   // Create a new application navigator and attach it to the browser history, so it could modify
   // it and listen to its changes.
