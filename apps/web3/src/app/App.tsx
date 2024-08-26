@@ -23,6 +23,7 @@ export const App: FC = () => {
   const themeParams = useThemeParams();
   const viewport = useViewport();
   const webApp = getTelegramData();
+  const webAppReady = webApp?.ready();
 
   useEffect(() => bindMiniAppCSSVars(miniApp, themeParams), [miniApp, themeParams]);
 
@@ -30,7 +31,7 @@ export const App: FC = () => {
 
   useEffect(() => viewport && bindViewportCSSVars(viewport), [viewport]);
 
-  useEffect(() => webApp?.disableVerticalSwipes(), [webApp]);
+  useEffect(() => webApp?.disableVerticalSwipes(), [webApp, webAppReady]);
 
   // Create a new application navigator and attach it to the browser history, so it could modify
   // it and listen to its changes.
