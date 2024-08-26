@@ -1,9 +1,22 @@
+.pageOuter {
+  height: 100vh;
+  overflow-y: hidden;
+  overflow-x: hidden;
+  padding-top: 0;
+}
+
+.pageInner {
+  padding-bottom: 60px;
+  overflow-y: auto;
+  height: 100%;
+}
+
 .tabBar {
   display: flex;
   flex-direction: row !important;
   box-sizing: border-box;
   width: var(--tg-viewport-width);
-  padding: 8px 8px calc(var(--safe-area-inset-bottom) + 16px) 8px !important;
+  padding: 8px 8px calc(var(--safe-area-inset-bottom) + 8px) 8px !important;
   justify-content: space-evenly;
 }
 

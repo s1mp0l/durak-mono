@@ -18,7 +18,11 @@ export const Layout: FC = () => {
         <UserAvatar withUsername />
       </FixedLayout>
 
-      <Outlet />
+      <div className={s.pageOuter}>
+        <div className={s.pageInner}>
+          <Outlet />
+        </div>
+      </div>
 
       <Tabbar className={s.tabBar}>
         {
