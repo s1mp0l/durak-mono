@@ -1,71 +1,100 @@
-import { memo, useState } from "react";
+import { memo, type TouchEventHandler, useRef, useState } from "react";
 import { PlayingCard } from "@/modules/game/components/PlayingCard/PlayingCard.tsx";
-import { FixedLayout } from "@telegram-apps/telegram-ui";
 import s from "./PlayerHand.module.css";
 
 interface IPlayerHandProps {
   cards: string[];
 }
 
-export type TCardSelectHandler = (_id: string, _x: number, _y: number, _cardElement: HTMLElement | null) => void;
-export type TCardMoveHandler = (_x: number, _y: number) => void;
-
 const PlayerHand = memo<IPlayerHandProps>(({
   cards,
 }) => {
-  const [selectedCard, setSelectedCard] =
-    useState<string | null>(null);
-  const [, setInitialTouch] =
-    useState({ x: 0, y: 0 });
-  const [initialCardBounds, setInitialCardBounds] =
+  const selectedCardRef =
+    useRef<Element | null>(null);
+
+  const playerHandElementRef =
+    useRef<HTMLDivElement | null>(null);
+
+  const [selectedCardInitialPos, setSelectedCardInitialPos] =
     useState<DOMRect | null>(null);
 
-  const handleCardSelect: TCardSelectHandler = (id, x, y, cardElement) => {
-    if (!cardElement) {
-      return;
-    }
-    setSelectedCard(id);
-    setInitialTouch({ x, y });
-    setInitialCardBounds(cardElement.getBoundingClientRect());
+  const handleTouchStart: TouchEventHandler<HTMLImageElement> = (e) => {
+    const touch = e.touches[0];
+    console.log("TOUCH START");
+    checkIfNewCardSelected(touch.clientX, touch.clientY);
   };
 
-  const handleCardMove: TCardMoveHandler = (x, y) => {
-    if (!selectedCard || !initialCardBounds) {
+  const handleTouchMove: TouchEventHandler<HTMLImageElement> = (e) => {
+    const touch = e.touches[0];
+    console.log("TOUCH MOVE");
+    handleCardMove(touch.clientX, touch.clientY);
+  };
+
+  const handleTouchEnd: TouchEventHandler<HTMLImageElement> = () => {
+    selectedCardRef.current = null;
+  };
+
+  const handleCardSelect = (cardElement: Element) => {
+    selectedCardRef.current = cardElement;
+    setSelectedCardInitialPos(cardElement.getBoundingClientRect());
+  };
+
+  const checkIfNewCardSelected = (x: number, y: number) => {
+    const newCard = document.elementFromPoint(x, y);
+    if (
+      newCard &&
+      newCard.tagName === "IMG" && // TODO THIS SHOULD BE REAL CHECK THAT IT IS CARD
+      checkIfTouchWithinHand(x, y) &&
+      newCard !== selectedCardRef.current
+    ) {
+      handleCardSelect(newCard);
+    }
+  };
+
+  const checkIfTouchWithinHand = (_: number, y: number): boolean =>
+    !!playerHandElementRef.current &&
+    y >= playerHandElementRef.current.getBoundingClientRect().top &&
+    y <= playerHandElementRef.current.getBoundingClientRect().bottom;
+
+  const handleCardMove = (x: number, y: number) => {
+    checkIfNewCardSelected(x, y);
+
+    if (!selectedCardRef.current || !selectedCardInitialPos) {
       return;
     }
 
-    const newCard = document.elementFromPoint(x, y);
-    if (newCard) {
-      setSelectedCard(newCard.id);
-    }
+    if (
+      !checkIfTouchWithinHand(x, y) &&
+      selectedCardRef.current &&
+      !!selectedCardInitialPos
+    ) {
+      const offsetX = selectedCardInitialPos.width / 2;
+      const offsetY = selectedCardInitialPos.height / 2;
 
-    // Check if touch is still within the bounds of cards
-    const isTouchWithinCard =
-      // x >= initialCardBounds.left &&
-      // x <= initialCardBounds.right &&
-      y >= initialCardBounds.top &&
-      y <= initialCardBounds.bottom;
-
-    if (!isTouchWithinCard) {
-      // Handle touch moving outside the card, if needed
-      setSelectedCard(null);
+      const dx = x - selectedCardInitialPos.x - offsetX;
+      const dy = y - selectedCardInitialPos.y - offsetY;
+      (selectedCardRef.current as HTMLElement).style.transform = `translate(${dx}px, ${dy}px)`;
     }
   };
 
   return (
-    <FixedLayout vertical={"bottom"} className={s.playerHand}>
+    <div
+      onTouchStart={handleTouchStart}
+      onTouchMove={handleTouchMove}
+      onTouchEnd={handleTouchEnd}
+      className={s.playerHand}
+      ref={playerHandElementRef}
+    >
       {
         cards.map((cardString) => (
           <PlayingCard
             key={cardString}
             cardString={cardString}
-            selectedCard={selectedCard}
-            onCardSelect={handleCardSelect}
-            onCardMove={handleCardMove}
+            selectedCardId={selectedCardRef.current?.id}
           />
         ))
       }
-    </FixedLayout>
+    </div>
   );
 });
 PlayerHand.displayName = "PlayerHand";

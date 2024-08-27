@@ -1,4 +1,7 @@
 .playerHand {
+  position: fixed;
+  width: 100%;
+  height: 180px;
   bottom: 10% !important;
   display: flex;
   align-items: center;
