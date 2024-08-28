@@ -1,0 +1,11 @@
+.deckCard {
+  --cardTranslateX: -80px;
+  --cardTranslateY: -47vh;
+  --cardRotate: 20deg;
+}
+
+.trumpCard {
+  --cardTranslateX: -50px;
+  --cardTranslateY: -45vh;
+  --cardRotate: 100deg;
+}

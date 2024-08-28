@@ -17,7 +17,8 @@ interface Route {
 
 export const routes: Route[] = [
   { index: true, Component: GreetingPage },
-  { path: "/game", Component: GamePage },
+  { path: "/offline", Component: GamePage },
+  { path: "/online", Component: GamePage },
   // TODO CHANGE COMP
   { path: "/profile", Component: IndexPage },
 

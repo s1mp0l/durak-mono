@@ -1,0 +1,10 @@
+.cardsField {
+  width: 100%;
+  height: 90%;
+  position: absolute;
+  bottom: 0;
+
+  --cardTranslateX: 0;
+  --cardTranslateY: 0;
+  --cardRotate: 0;
+}

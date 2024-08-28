@@ -1,6 +1,7 @@
 import { memo, type TouchEventHandler, useRef, useState } from "react";
 import { PlayingCard } from "@/modules/game/components/PlayingCard/PlayingCard.tsx";
-import s from "./PlayerHand.module.css";
+import s from "./PlayerHand.module.scss";
+import { throttle } from "@telegram-apps/telegram-ui/dist/helpers/fuctions";
 
 interface IPlayerHandProps {
   cards: string[];
@@ -24,11 +25,10 @@ const PlayerHand = memo<IPlayerHandProps>(({
     checkIfNewCardSelected(touch.clientX, touch.clientY);
   };
 
-  const handleTouchMove: TouchEventHandler<HTMLImageElement> = (e) => {
+  const handleTouchMove: TouchEventHandler<HTMLImageElement> = throttle((e) => {
     const touch = e.touches[0];
-    console.log("TOUCH MOVE");
     handleCardMove(touch.clientX, touch.clientY);
-  };
+  }, 20);
 
   const handleTouchEnd: TouchEventHandler<HTMLImageElement> = () => {
     selectedCardRef.current = null;
@@ -57,6 +57,7 @@ const PlayerHand = memo<IPlayerHandProps>(({
     y <= playerHandElementRef.current.getBoundingClientRect().bottom;
 
   const handleCardMove = (x: number, y: number) => {
+    console.log("TOUCH MOVE");
     checkIfNewCardSelected(x, y);
 
     if (!selectedCardRef.current || !selectedCardInitialPos) {
@@ -73,7 +74,10 @@ const PlayerHand = memo<IPlayerHandProps>(({
 
       const dx = x - selectedCardInitialPos.x - offsetX;
       const dy = y - selectedCardInitialPos.y - offsetY;
-      (selectedCardRef.current as HTMLElement).style.transform = `translate(${dx}px, ${dy}px)`;
+
+      const cardElement = (selectedCardRef.current as HTMLElement);
+      cardElement.style.transform = `translate(${dx}px, ${dy}px)`;
+      cardElement.classList.add(s.moving);
     }
   };
 
@@ -88,6 +92,7 @@ const PlayerHand = memo<IPlayerHandProps>(({
       {
         cards.map((cardString) => (
           <PlayingCard
+            className={s.playerCard}
             key={cardString}
             cardString={cardString}
             selectedCardId={selectedCardRef.current?.id}

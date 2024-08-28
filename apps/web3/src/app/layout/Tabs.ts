@@ -22,7 +22,7 @@ export const bottomTabsConfig: IBottomTabItem[] = [
     id: 2,
     icon: SpadesIcon,
     text: "Play Online",
-    to: "/game",
+    to: "/online",
   },
   {
     id: 3,
