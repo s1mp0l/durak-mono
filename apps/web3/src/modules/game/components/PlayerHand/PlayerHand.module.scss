@@ -12,7 +12,7 @@
 }
 
 .playerCard {
-  $n: 10;
+  $n: 20;
   @for $i from 1 through $n {
     &:nth-child(#{$i}) {
       left: 10% * $i;

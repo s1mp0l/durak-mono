@@ -4,7 +4,7 @@ import { GameContext } from "../../utils/context/GameContext";
 import { Game } from "@durachok/engine";
 
 const GameContainer = () => {
-  const game = new Game(["player1", "player2"], null);
+  const game = new Game(["player1", "bot1", "bot2"], null);
 
   return (
     <GameContext.Provider value={game}>

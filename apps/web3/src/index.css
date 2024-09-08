@@ -19,9 +19,14 @@
   --tg-viewport-stable-height: 667px;
   --safe-area-inset-bottom: calc(100vh - var(--tg-viewport-stable-height, 100vh));
 
+  --min-card-width-static: calc(var(--tg-viewport-width) / 8);
+  --max-card-width-static: calc(var(--tg-viewport-width) / 4);
+
   --default-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
   Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
   'Segoe UI Symbol';
+
+  --default-border-radius: 8px;
 }
 
 body {

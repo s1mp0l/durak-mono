@@ -3,8 +3,6 @@ import type { FC } from "react";
 
 import { Link } from "@/shared/components/Link/Link.tsx";
 
-import tonSvg from "../../../../public/icons/ton.svg";
-
 export const IndexPage: FC = () => (
   <List>
     <Section
@@ -13,7 +11,7 @@ export const IndexPage: FC = () => (
     >
       <Link to={"/demo/ton-connect"}>
         <Cell
-          before={<Image src={tonSvg} style={{ backgroundColor: "#007AFF" }} />}
+          before={<Image src={"/public/icons/ton.svg"} style={{ backgroundColor: "#007AFF" }} />}
           subtitle={"Connect your TON wallet"}
         >
           {"TON Connect"}

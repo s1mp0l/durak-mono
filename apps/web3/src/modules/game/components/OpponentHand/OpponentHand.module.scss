@@ -1,0 +1,20 @@
+.opponentHandCard {
+  z-index: 0;
+  width: var(--min-card-width-static);
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  top: 20px;
+
+  will-change: transform;
+
+  $n: 20;
+  @for $i from 1 through $n {
+    &:nth-child(#{$i}) {
+      left: calc(-25% + (10% * $i));
+      transition: transform ease-in-out 0.1s;
+      --cardRotate: calc(180deg + 45deg - (15deg * #{$i}));
+      transform: rotate(var(--cardRotate));
+    }
+  }
+}

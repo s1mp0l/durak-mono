@@ -12,6 +12,7 @@ const PlayerHand = memo<IPlayerHandProps>(({
 }) => {
   const selectedCardRef =
     useRef<Element | null>(null);
+  const selectedCardId = selectedCardRef.current?.id;
 
   const playerHandElementRef =
     useRef<HTMLDivElement | null>(null);
@@ -21,7 +22,6 @@ const PlayerHand = memo<IPlayerHandProps>(({
 
   const handleTouchStart: TouchEventHandler<HTMLImageElement> = (e) => {
     const touch = e.touches[0];
-    console.log("TOUCH START");
     checkIfNewCardSelected(touch.clientX, touch.clientY);
   };
 
@@ -31,7 +31,11 @@ const PlayerHand = memo<IPlayerHandProps>(({
   }, 20);
 
   const handleTouchEnd: TouchEventHandler<HTMLImageElement> = () => {
+    const cardElement = (selectedCardRef.current as HTMLElement);
+    cardElement.style.transform = "";
+    cardElement.classList.remove(s.moving);
     selectedCardRef.current = null;
+    setSelectedCardInitialPos(null);
   };
 
   const handleCardSelect = (cardElement: Element) => {
@@ -57,7 +61,6 @@ const PlayerHand = memo<IPlayerHandProps>(({
     y <= playerHandElementRef.current.getBoundingClientRect().bottom;
 
   const handleCardMove = (x: number, y: number) => {
-    console.log("TOUCH MOVE");
     checkIfNewCardSelected(x, y);
 
     if (!selectedCardRef.current || !selectedCardInitialPos) {
@@ -95,7 +98,7 @@ const PlayerHand = memo<IPlayerHandProps>(({
             className={s.playerCard}
             key={cardString}
             cardString={cardString}
-            selectedCardId={selectedCardRef.current?.id}
+            selectedCardId={selectedCardId}
           />
         ))
       }

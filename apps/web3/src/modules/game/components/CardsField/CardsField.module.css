@@ -8,3 +8,10 @@
   --cardTranslateY: 0;
   --cardRotate: 0;
 }
+
+.opponents {
+  position: absolute;
+  width: 100%;
+  top: 10px;
+  left: 0;
+}

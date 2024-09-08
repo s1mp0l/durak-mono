@@ -1,5 +1,5 @@
 .playingCard {
-  width: 30%;
+  width: var(--max-card-width-static);
   position: absolute;
   bottom: 0;
   left: 0;
