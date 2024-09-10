@@ -1,5 +1,5 @@
 import { memo } from "react";
-import { OpponentHand } from "@/modules/game/components/OpponentHand/OpponentHand.tsx";
+import { OpponentHand } from "@/modules/game/components/Opponents/OpponentHand/OpponentHand.tsx";
 import s from "./OpponentContainer.module.css";
 import { Player } from "@durachok/transport/dist/schemas/game";
 

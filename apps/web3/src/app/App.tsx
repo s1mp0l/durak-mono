@@ -57,7 +57,7 @@ export const App: FC = () => {
       <Router location={location} navigator={reactNavigator}>
         <Routes>
           <Route path={"/"} element={<Layout />}>
-            {routes.map((route) => <Route key={route.path} {...route} />)}
+            {routes.map((route) => <Route key={`route ${route.path}`} {...route} />)}
 
             <Route path={"*"} element={<Navigate to={"/greeting"} />} />
           </Route>

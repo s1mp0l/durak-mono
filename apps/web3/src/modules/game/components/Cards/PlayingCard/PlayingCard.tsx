@@ -2,15 +2,13 @@ import { memo } from "react";
 import s from "./PlayingCard.module.css";
 import { clsx } from "clsx";
 import { IWithClassname } from "@/shared/utils/types/IWithClassname.ts";
+import { getCardImageSrc } from "@/modules/game/components/Cards/utils.ts";
 
 interface IPlayingCardProps extends IWithClassname {
   cardString: string;
   isBackSide?: boolean;
   selectedCardId?: string;
 }
-
-const getCardImageSrc = (cardString: string) =>
-  `/icons/cards/${cardString}.svg`;
 
 const PlayingCard = memo<IPlayingCardProps>(({
   cardString,
