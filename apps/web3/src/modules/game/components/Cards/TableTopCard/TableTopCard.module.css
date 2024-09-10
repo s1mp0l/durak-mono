@@ -1,4 +1,4 @@
 .tableTopCard {
-  width: var(--max-card-width-static);
+  width: var(--mid-card-width-static);
   will-change: transform;
 }
