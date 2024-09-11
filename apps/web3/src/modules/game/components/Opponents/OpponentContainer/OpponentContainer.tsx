@@ -1,30 +1,35 @@
 import { memo } from "react";
 import { OpponentHand } from "@/modules/game/components/Opponents/OpponentHand/OpponentHand.tsx";
 import s from "./OpponentContainer.module.css";
-import { Player } from "@durachok/transport/dist/schemas/game";
 import { clsx } from "clsx";
+import { useGame } from "@/modules/game/utils/hooks/useGame.ts";
 
 interface IOpponentContainerProps {
-  player: Player;
-  isAttacking?: boolean;
-  isDefending?: boolean;
+  playerName: string;
 }
 
 const OpponentContainer = memo<IOpponentContainerProps>(({
-  player,
-  isAttacking,
-  isDefending,
-}) => (
-  <div className={s.opponentContainer}>
-    <div className={clsx(s.opponentButton, isAttacking && s.attacking, isDefending && s.defending)}>
-      <div className={s.playerName}>
-        {player.name}
-      </div>
-    </div>
+  playerName,
+}) => {
+  const { game } = useGame();
+  const player = game.getPlayer(playerName);
+  const isAttacking = player.action === "attack";
+  const isDefending = player.action === "defend";
 
-    <OpponentHand cards={player.deck} />
-  </div>
-));
+  console.log(`Deck ${playerName}: ${player.deck.length}: ${player.deck}`);
+
+  return (
+    <div className={s.opponentContainer}>
+      <div className={clsx(s.opponentButton, isAttacking && s.attacking, isDefending && s.defending)}>
+        <div className={s.playerName}>
+          {player.name}
+        </div>
+      </div>
+
+      <OpponentHand cardsLength={player.deck.length} />
+    </div>
+  );
+});
 OpponentContainer.displayName = "OpponentContainer";
 
 export {

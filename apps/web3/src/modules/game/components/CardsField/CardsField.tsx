@@ -10,22 +10,18 @@ const CardsField = () => {
   const { game } = useGame();
   const username = usePlayerUserName();
   const player = game.getPlayer(username);
-  const attackingPlayer = game.getAttackingPlayerName();
-  const defendingPlayer = game.getDefendingPlayerName();
 
-  const opponents = Array.from(game.players.values())
-    .filter((p) => p.name !== username);
+  const opponentsNames = Array.from(game.players.keys())
+    .filter((name) => name !== username);
 
   return (
     <div className={s.cardsField}>
       <div className={s.opponents}>
         {
-          opponents.map((p) => (
+          opponentsNames.map((playerName) => (
             <OpponentContainer
-              key={p.name}
-              player={p}
-              isAttacking={p.name === attackingPlayer}
-              isDefending={p.name === defendingPlayer}
+              key={`opponent-${playerName}`}
+              playerName={playerName}
             />
           ),
           )

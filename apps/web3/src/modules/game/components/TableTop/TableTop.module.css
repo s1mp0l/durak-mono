@@ -1,8 +1,28 @@
-.tableTopGrid {
+.tableTopContainer {
+  --table-top-gap-size: 20px;
+  --table-top-grid-rows: 2;
+  --table-top-grid-cols: 3;
+
   position: absolute;
   top: 25%;
-  left: 20%;
-  right: 20%;
-  width: 60%;
-  height: 40%;
+
+  left: 0;
+  right: 0;
+
+  margin-left: auto;
+  margin-right: auto;
+
+  width: calc((var(--mid-card-width-static) * var(--table-top-grid-cols)) + (var(--table-top-gap-size) * 2));
+  height: calc((var(--mid-card-height-static) * var(--table-top-grid-rows)) + var(--table-top-gap-size));
+}
+
+.tableTopGrid {
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  display: grid;
+  gap: var(--table-top-gap-size);
+  grid-template-columns: repeat(var(--table-top-grid-cols), var(--mid-card-width-static));
+  grid-template-rows: repeat(var(--table-top-grid-rows), var(--mid-card-height-static));
 }

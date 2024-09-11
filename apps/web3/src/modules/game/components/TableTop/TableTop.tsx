@@ -6,12 +6,38 @@ import { TABLE_TOP_CONTAINER_ID } from "@/modules/game/utils/lib/constants.ts";
 
 const TableTop = memo(() => {
   const { game } = useGame();
-  const tableTopCards = game.getTableTopDeck();
-  console.log(tableTopCards);
+  const tableTopCardsMap = game.tableTop;
+  console.log(tableTopCardsMap);
+  const attackingCards = Array.from(tableTopCardsMap.keys());
+  const coverCards = Array.from(tableTopCardsMap.values());
 
   return (
-    <div className={s.tableTopGrid} id={TABLE_TOP_CONTAINER_ID}>
-      {tableTopCards.map((c) => <TableTopCard key={`tabletopCard-${c}`} cardString={c} />)}
+    <div className={s.tableTopContainer} id={TABLE_TOP_CONTAINER_ID}>
+      <div className={s.tableTopGrid}>
+        {
+          attackingCards.map((c) => (
+            <TableTopCard
+              key={`tabletopCard-${c}`}
+              cardString={c}
+            />
+          ))
+        }
+      </div>
+
+      <div className={s.tableTopGrid}>
+        {
+          coverCards.map((c) =>
+            c ? (
+              <TableTopCard
+                key={`tabletopCard-${c}`}
+                cardString={c}
+                isCover={true}
+              />
+            )
+              : null,
+          )
+        }
+      </div>
     </div>
   );
 });

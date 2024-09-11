@@ -2,3 +2,7 @@
   width: var(--mid-card-width-static);
   will-change: transform;
 }
+
+.tableTopCoverCard {
+  transform: rotate(15deg) translateX(10px);
+}

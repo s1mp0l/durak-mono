@@ -6,18 +6,20 @@ import { IWithClassname } from "@/shared/utils/types/IWithClassname.ts";
 
 interface ITableTopCardProps extends IWithClassname {
   cardString: string;
+  isCover?: boolean;
 }
 
 const TableTopCard = memo<ITableTopCardProps>(({
   cardString,
   className,
+  isCover,
 }) => {
   const cardImageSrc = getCardImageSrc(cardString);
 
   return (
     <img
       id={cardString}
-      className={clsx(s.tableTopCard, className)}
+      className={clsx(s.tableTopCard, isCover && s.tableTopCoverCard, className)}
       src={cardImageSrc}
       alt={cardString}
     />

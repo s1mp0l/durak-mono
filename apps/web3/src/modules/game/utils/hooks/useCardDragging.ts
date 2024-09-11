@@ -101,8 +101,12 @@ const useCardDragging = () => {
 
     // handle card drop onto table
     if (checkIfIsAboveTableTop(touch.clientX, touch.clientY) && username) {
-      console.log("CARD DROP TO TABLE");
-      game.addCardToTableTop(username, cardElement.id);
+      try {
+        game.addCardToTableTop(username, cardElement.id);
+      } catch (e: unknown) {
+        console.log((e as Error).message);
+      }
+
       updateGame();
     }
 
