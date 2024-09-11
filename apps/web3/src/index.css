@@ -23,6 +23,9 @@
   --mid-card-width-static: calc(var(--tg-viewport-width) / 6);
   --max-card-width-static: calc(var(--tg-viewport-width) / 4);
 
+  --game-attacking-color: red;
+  --game-defending-color: green;
+
   --default-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
   Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
   'Segoe UI Symbol';
