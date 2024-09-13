@@ -195,12 +195,28 @@ export class History {
     }
 
     /**
-     * Method to get the last {@see HistoryNode} of the History object.
+     * Method to get the last node {@see HistoryNode} of the History object.
      * */
     getLastNode(): HistoryNode | null {
         if (this.nodes.length === 0) return null;
 
         return this.nodes[this.nodes.length - 1];
+    }
+
+    /**
+     * Method to get all nodes {@see HistoryNode} of the History object.
+     * */
+    getAllNodes(): HistoryNode[] | null {
+        if (this.nodes.length === 0) return null;
+
+        return this.nodes;
+    }
+
+    /**
+     * Method to get initial size of the deck (at the start of the game).
+     * */
+    getInitialDeckSize(): number {
+        return this.initialState.deck.length;
     }
 
     /**

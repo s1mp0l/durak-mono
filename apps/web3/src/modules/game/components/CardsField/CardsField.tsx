@@ -5,6 +5,7 @@ import s from "./CardsField.module.css";
 import { OpponentContainer } from "@/modules/game/components/Opponents/OpponentContainer/OpponentContainer.tsx";
 import { usePlayerUserName } from "@/modules/game/utils/hooks/usePlayerUserName.ts";
 import { TableTop } from "@/modules/game/components/TableTop/TableTop.tsx";
+import { BeatenDeck } from "@/modules/game/components/BeatenDeck/BeatenDeck.tsx";
 
 const CardsField = () => {
   const { game } = useGame();
@@ -31,6 +32,8 @@ const CardsField = () => {
       <TableTop />
 
       <CardDeck />
+
+      <BeatenDeck />
 
       <PlayerHand cards={player.deck} />
     </div>

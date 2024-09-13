@@ -1,29 +1,40 @@
 import { useGame } from "@/modules/game/utils/hooks/useGame.ts";
 import { PlayingCard } from "@/modules/game/components/Cards/PlayingCard/PlayingCard.tsx";
 import s from "./CardDeck.module.css";
+import { StaticBackCard } from "@/modules/game/components/Cards/StaticBackCard/StaticBackCard.tsx";
 
 const CardDeck = () => {
   const { game } = useGame();
   // Slice as last card is same as trump
   const deck = game.deck.slice(0, -1);
-  const trump = game.trump;
+  const trump = game.deck.at(-1);
+
+  if (!trump) {
+    return null;
+  }
+
+  const length = deck.length;
 
   return (
     <>
       <PlayingCard
         className={s.trumpCard}
-        cardString={`${trump.card.toUpperCase()}`}
+        cardString={trump}
       />
 
       {
-        deck.map((it) => (
-          <PlayingCard
-            className={s.deckCard}
-            key={`deckCard-${it}`}
-            cardString={it}
-            isBackSide
-          />
-        ))
+        length
+          ? (
+            <>
+              <div className={s.counter}>
+                {length}
+              </div>
+
+              <StaticBackCard
+                className={s.deckCard}
+              />
+            </>
+          ) : null
       }
     </>
   );

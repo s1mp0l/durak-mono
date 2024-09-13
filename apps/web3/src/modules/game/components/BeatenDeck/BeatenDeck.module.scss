@@ -1,0 +1,21 @@
+.beatenDeck {
+  position: absolute;
+  height: calc(var(--mid-card-height-static) * 2);
+  width: var(--mid-card-width-static);
+  bottom: 45vh;
+  right: 0;
+  overflow: hidden;
+}
+
+.beatenDeckCard {
+  width: var(--mid-card-width-static);
+  bottom: 30%;
+
+  $n: 20;
+  @for $i from 1 through $n {
+    &:nth-child(#{$i}) {
+      left: 10% * $i;
+      --cardRotate: calc((-10deg * #{$i}));
+    }
+  }
+}

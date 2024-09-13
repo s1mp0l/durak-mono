@@ -23,6 +23,19 @@ const useCardDragging = () => {
   /* --- */
 
   /* HELPERS */
+  const resetSelectedCard = (cardElement: Element | null) => {
+    if (!cardElement) {
+      return;
+    }
+
+    const element = cardElement as HTMLElement;
+
+    element.style.transform = "";
+    element.classList.remove(s.moving);
+    selectedCardRef.current = null;
+    setSelectedCardInitialPos(null);
+  };
+
   const handleCardSelect = (cardElement: Element) => {
     selectedCardRef.current = cardElement;
     setSelectedCardInitialPos(cardElement.getBoundingClientRect());
@@ -36,6 +49,7 @@ const useCardDragging = () => {
       checkIfTouchWithinHand(x, y) &&
       newCard !== selectedCardRef.current
     ) {
+      resetSelectedCard(selectedCardRef.current);
       handleCardSelect(newCard);
     }
   };
@@ -93,7 +107,11 @@ const useCardDragging = () => {
   }, 20);
 
   const handleTouchEnd: TouchEventHandler<HTMLImageElement> = (e) => {
-    const cardElement = (selectedCardRef.current as HTMLElement);
+    const cardElement = selectedCardRef.current;
+    if (!cardElement) {
+      return;
+    }
+
     const touch = e.changedTouches[0];
     if (!touch) {
       return;
@@ -110,10 +128,7 @@ const useCardDragging = () => {
       updateGame();
     }
 
-    cardElement.style.transform = "";
-    cardElement.classList.remove(s.moving);
-    selectedCardRef.current = null;
-    setSelectedCardInitialPos(null);
+    resetSelectedCard(cardElement);
   };
   /* --- */
 

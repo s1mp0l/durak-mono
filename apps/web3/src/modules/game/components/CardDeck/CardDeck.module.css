@@ -11,3 +11,11 @@
   --cardTranslateY: -43vh;
   --cardRotate: 100deg;
 }
+
+.counter {
+  position: absolute;
+  bottom: 0;
+  left: 5px;
+  transform: translateY(-60vh);
+  font-weight: 500;
+}
