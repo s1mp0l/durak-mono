@@ -1,10 +1,10 @@
-import CardsField from "@/modules/game/components/CardsField/CardsField.tsx";
 import s from "./GameContainer.module.css";
 import { GameContext } from "../../utils/context/GameContext";
 import { Game } from "@durachok/engine";
 import { usePlayerUserName } from "@/modules/game/utils/hooks/usePlayerUserName.ts";
 import { useCallback, useMemo, useState } from "react";
 import { useMakeBotMoves } from "@/modules/game/utils/hooks/useBots.ts";
+import { CardsField } from "../CardsField/CardsField";
 
 const GameContainer = () => {
   const username = usePlayerUserName();
@@ -41,4 +41,6 @@ const GameContainer = () => {
   );
 };
 
-export default GameContainer;
+export {
+  GameContainer,
+};

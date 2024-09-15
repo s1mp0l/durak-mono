@@ -1,11 +1,11 @@
 import { useGame } from "@/modules/game/utils/hooks/useGame.ts";
 import { PlayerHand } from "@/modules/game/components/PlayerHand/PlayerHand.tsx";
-import CardDeck from "@/modules/game/components/CardDeck/CardDeck.tsx";
 import s from "./CardsField.module.css";
 import { OpponentContainer } from "@/modules/game/components/Opponents/OpponentContainer/OpponentContainer.tsx";
 import { usePlayerUserName } from "@/modules/game/utils/hooks/usePlayerUserName.ts";
 import { TableTop } from "@/modules/game/components/TableTop/TableTop.tsx";
 import { BeatenDeck } from "@/modules/game/components/BeatenDeck/BeatenDeck.tsx";
+import { CardDeck } from "@/modules/game/components/CardDeck/CardDeck.tsx";
 
 const CardsField = () => {
   const { game } = useGame();
@@ -40,4 +40,6 @@ const CardsField = () => {
   );
 };
 
-export default CardsField;
+export {
+  CardsField,
+};

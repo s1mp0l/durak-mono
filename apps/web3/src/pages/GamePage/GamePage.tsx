@@ -1,5 +1,5 @@
 import { memo } from "react";
-import GameContainer from "@/modules/game/components/GameContainer/GameContainer.tsx";
+import { GameContainer } from "@/modules/game/components/GameContainer/GameContainer.tsx";
 
 const GamePage = memo(() => (
   <div>

@@ -40,4 +40,6 @@ const CardDeck = () => {
   );
 };
 
-export default CardDeck;
+export {
+  CardDeck,
+};
