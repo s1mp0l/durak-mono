@@ -14,7 +14,7 @@ import { AppRoot } from "@telegram-apps/telegram-ui";
 import { type FC, useEffect, useMemo } from "react";
 import { Navigate, Route, Router, Routes } from "react-router-dom";
 
-import { routes } from "@/app/navigation/routes.tsx";
+import { routes, routesNoLayout } from "@/app/navigation/routes.tsx";
 import { Layout } from "@/app/layout/Layout.tsx";
 
 export const App: FC = () => {
@@ -61,6 +61,8 @@ export const App: FC = () => {
 
             <Route path={"*"} element={<Navigate to={"/greeting"} />} />
           </Route>
+
+          {routesNoLayout.map((route) => <Route key={`route ${route.path}`} {...route} />)}
         </Routes>
       </Router>
     </AppRoot>

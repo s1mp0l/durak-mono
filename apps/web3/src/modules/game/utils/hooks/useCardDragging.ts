@@ -5,6 +5,7 @@ import { TABLE_TOP_CONTAINER_ID } from "@/modules/game/utils/lib/constants.ts";
 import { useGame } from "@/modules/game/utils/hooks/useGame.ts";
 import { usePlayerUserName } from "@/modules/game/utils/hooks/usePlayerUserName.ts";
 import { checkDOMReactContainsPoint } from "@/modules/game/utils/lib/utils.ts";
+import { range } from "@telegram-apps/telegram-ui/dist/helpers/array";
 
 const useCardDragging = () => {
   /* INIT DATA */
@@ -20,10 +21,13 @@ const useCardDragging = () => {
   const { game, updateGame } = useGame();
 
   const username = usePlayerUserName();
+
+  const player = game.getPlayer(username);
   /* --- */
 
   /* HELPERS */
-  const resetSelectedCard = (cardElement: Element | null) => {
+  const resetSelectedCard = () => {
+    const cardElement = selectedCardRef.current;
     if (!cardElement) {
       return;
     }
@@ -49,7 +53,7 @@ const useCardDragging = () => {
       checkIfTouchWithinHand(x, y) &&
       newCard !== selectedCardRef.current
     ) {
-      resetSelectedCard(selectedCardRef.current);
+      resetSelectedCard();
       handleCardSelect(newCard);
     }
   };
@@ -93,6 +97,38 @@ const useCardDragging = () => {
       cardElement.classList.add(s.moving);
     }
   };
+
+  const makeDefensiveMove = () => {
+    const cardElement = selectedCardRef.current;
+    if (!cardElement) {
+      return;
+    }
+
+    range(0, 5).forEach((pos) => {
+      try {
+        game.coverCardOnTableTop(cardElement.id, pos);
+      } catch (e: unknown) {
+        console.log((e as Error).message);
+      }
+    });
+
+    updateGame();
+  };
+
+  const makeAttackingMove = () => {
+    const cardElement = selectedCardRef.current;
+    if (!cardElement) {
+      return;
+    }
+
+    try {
+      game.addCardToTableTop(username, cardElement.id);
+    } catch (e: unknown) {
+      console.log((e as Error).message);
+    }
+
+    updateGame();
+  };
   /* --- */
 
   /* EVENT HANDLERS */
@@ -107,11 +143,6 @@ const useCardDragging = () => {
   }, 20);
 
   const handleTouchEnd: TouchEventHandler<HTMLImageElement> = (e) => {
-    const cardElement = selectedCardRef.current;
-    if (!cardElement) {
-      return;
-    }
-
     const touch = e.changedTouches[0];
     if (!touch) {
       return;
@@ -119,16 +150,14 @@ const useCardDragging = () => {
 
     // handle card drop onto table
     if (checkIfIsAboveTableTop(touch.clientX, touch.clientY) && username) {
-      try {
-        game.addCardToTableTop(username, cardElement.id);
-      } catch (e: unknown) {
-        console.log((e as Error).message);
+      if (player.action === "defend") {
+        makeDefensiveMove();
+      } else {
+        makeAttackingMove();
       }
-
-      updateGame();
     }
 
-    resetSelectedCard(cardElement);
+    resetSelectedCard();
   };
   /* --- */
 

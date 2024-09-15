@@ -17,8 +17,8 @@ interface Route {
 
 export const routes: Route[] = [
   { index: true, Component: GreetingPage },
-  { path: "/offline", Component: GamePage },
-  { path: "/online", Component: GamePage },
+  // { path: "/offline", Component: GamePage },
+  // { path: "/online", Component: GamePage },
   // TODO CHANGE COMP
   { path: "/profile", Component: IndexPage },
 
@@ -32,4 +32,9 @@ export const routes: Route[] = [
     Component: TONConnectPage,
     title: "TON Connect",
   },
+];
+
+export const routesNoLayout: Route[] = [
+  { path: "/offline", Component: GamePage },
+  { path: "/online", Component: GamePage },
 ];

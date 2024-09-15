@@ -16,7 +16,7 @@ const OpponentContainer = memo<IOpponentContainerProps>(({
   const isAttacking = player.action === "attack";
   const isDefending = player.action === "defend";
 
-  console.log(`Deck ${playerName}: ${player.deck.length}: ${player.deck}`);
+  // console.log(`Deck ${playerName}: ${player.deck.length}: ${player.deck}`);
 
   return (
     <div className={s.opponentContainer}>

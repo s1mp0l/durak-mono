@@ -7,7 +7,6 @@ import { TABLE_TOP_CONTAINER_ID } from "@/modules/game/utils/lib/constants.ts";
 const TableTop = memo(() => {
   const { game } = useGame();
   const tableTopCardsMap = game.tableTop;
-  console.log(tableTopCardsMap);
   const attackingCards = Array.from(tableTopCardsMap.keys());
   const coverCards = Array.from(tableTopCardsMap.values());
 

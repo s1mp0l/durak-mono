@@ -3,8 +3,9 @@ import { GameContext } from "../../utils/context/GameContext";
 import { Game } from "@durachok/engine";
 import { usePlayerUserName } from "@/modules/game/utils/hooks/usePlayerUserName.ts";
 import { useCallback, useMemo, useState } from "react";
-import { useMakeBotMoves } from "@/modules/game/utils/hooks/useBots.ts";
 import { CardsField } from "../CardsField/CardsField";
+import { TopGamePanel } from "@/modules/game/components/TopGamePanel/TopGamePanel.tsx";
+import { BottomGamePanel } from "@/modules/game/components/BottomGamePanel/BottomGamePanel.tsx";
 
 const GameContainer = () => {
   const username = usePlayerUserName();
@@ -13,11 +14,10 @@ const GameContainer = () => {
 
   /* TEMP SOLUTION JUST TO CONTROL RERENDER */
   const [game, setGame] = useState<Game>(new Game([username, ...botNames], null));
-  const makeBotMoves = useMakeBotMoves();
 
   const updateGame = useCallback(() => {
     setGame((prevState) => {
-      makeBotMoves(botNames, prevState);
+      console.log("UPDATE GAME");
       const oldSerialized = prevState.serialize();
 
       return Game.fromState(
@@ -35,7 +35,11 @@ const GameContainer = () => {
   return (
     <GameContext.Provider value={gameState}>
       <div className={s.gameContainer}>
+        <TopGamePanel />
+
         <CardsField />
+
+        <BottomGamePanel />
       </div>
     </GameContext.Provider>
   );

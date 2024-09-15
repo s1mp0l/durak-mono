@@ -364,6 +364,13 @@ export class Game {
         // to the left hand side player. This can be checked by the fact if the 'card' they
         // are trying to cover is equal to null.
         if (player.action === "defend") {
+            // the player can't transfer defence if there are no cards on table top
+            if (this.getTableTopDeck().length === 0) {
+                throw new InvalidGameState(
+                    "Player can't transfer defence since they are no cards on table.",
+                );
+            }
+
             // the player can't transfer defence if any of the cards are covered...
             if (this.getCoveredCount() !== 0) {
                 throw new InvalidGameState(
