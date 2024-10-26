@@ -37,6 +37,18 @@ export const PlayerActionSchema = z.union([
         cards: z.array(z.string()),
         player: UserNameSchema,
     }),
+    /**
+     * The action for a player that can attack.
+     * This action represents that he
+     * doesn't want add any more attacking cards.
+     *
+     * Note: the fact that player passed should update after every
+     * placed card on tabletop.
+     * */
+    z.object({
+        type: z.literal("pass"),
+        player: UserNameSchema,
+    }),
 ]);
 
 export type PlayerAction = z.infer<typeof PlayerActionSchema>;
@@ -203,5 +215,34 @@ export const PlayerGameStateSchema = z.object({
     /** The trump card. */
     trump: CardSchema,
 });
+
+/**
+ * Current action in the game.
+ * We need this in case to use control timeouts of player actions.
+ * We need timeouts because in multiplayer game we cannot wait too
+ * long for player to move.
+ *  */
+export const CurrentActionSchema = z.union([
+    /**
+     * When the defending player has to move.
+     * He can place defending cards on tabletop or forfeit the cards.
+     * */
+    z.literal("waiting-defender"),
+    /**
+     * When the attacking player has to move.
+     * He can place attacking cards on tabletop or pass.
+     * Note that if there are no cards on tabletop he cannot pass.
+     * */
+    z.literal("waiting-attacker"),
+    /**
+     * This state is needed because real attacker (first attacker)
+     * has higher move priority than other players, so that
+     * other attacking players (not first attacker) can place
+     * attacking cards only after first attacker passed.
+     * */
+    z.literal("waiting-other-attackers"),
+]);
+
+export type CurrentAction = z.infer<typeof CurrentActionSchema>;
 
 export type PlayerGameState = z.infer<typeof PlayerGameStateSchema>;

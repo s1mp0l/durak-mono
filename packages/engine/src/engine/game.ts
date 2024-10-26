@@ -1,4 +1,4 @@
-import type {Card, GameState, Player, PlayerGameState,} from "@durachok/transport/src/schemas/game";
+import {Card, CurrentAction, GameState, Player, PlayerGameState,} from "@durachok/transport/src/schemas/game";
 
 import {getRandomKey, shuffleArray} from "../utils";
 import {cardFromString, generateCardDeck} from "./card";
@@ -30,6 +30,9 @@ export const DEFAULT_SETTINGS: GameSettings = {
  * @author s1mp0l
  * */
 export class Game {
+    /** The current action in the game. */
+    public currentAction: CurrentAction = "waiting-attacker";
+
     /** The deck of the game. */
     public deck: string[];
 
@@ -179,8 +182,7 @@ export class Game {
         // check that the number of uncovered cards on the table-top is not larger
         // than the number of cards...
         if (
-            game.tableTop.size - game.getCoveredCount() >
-            defender.deck.length
+            game.tableTop.size - game.getCoveredCount() > defender.deck.length
         ) {
             return false;
         }
@@ -1129,6 +1131,16 @@ export class Game {
         }
 
         return player;
+    }
+
+    public setCurrentAction(action: CurrentAction) {
+        const oldAction = this.currentAction;
+
+        if (action === "waiting-other-attackers" && oldAction === "waiting-defender") {
+            throw new InvalidGameState("Cannot set 'waiting-other-attackers' right after 'waiting-defender'.");
+        }
+
+        this.currentAction = action;
     }
 
     /**
