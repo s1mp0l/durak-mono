@@ -1,6 +1,6 @@
 import { Game } from "@durachok/engine";
 import { range } from "@telegram-apps/telegram-ui/dist/helpers/array";
-import { Player } from "@durachok/transport/dist/schemas/game";
+import { Player } from "@durachok/transport/src/schemas/game";
 import { isNil } from "@/shared/utils/react-utils/IsNil.ts";
 
 const makeAllPossibleDefendingMoves = (bot: Player, game: Game): boolean => {

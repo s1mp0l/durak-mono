@@ -3,11 +3,13 @@ import s from "./PlayingCard.module.css";
 import { clsx } from "clsx";
 import { IWithClassname } from "@/shared/utils/types/IWithClassname.ts";
 import { getCardImageSrc } from "@/modules/game/components/Cards/utils.ts";
+import { CSSProperties } from "react";
 
 interface IPlayingCardProps extends IWithClassname {
   cardString: string;
   isBackSide?: boolean;
   selectedCardId?: string;
+  style?: CSSProperties;
 }
 
 const PlayingCard = memo<IPlayingCardProps>(({
@@ -15,6 +17,7 @@ const PlayingCard = memo<IPlayingCardProps>(({
   isBackSide,
   selectedCardId,
   className,
+  style,
 }) => {
   const cardBackSrc = "/icons/cards/back.svg";
   const cardImageSrc = isBackSide ? cardBackSrc : getCardImageSrc(cardString);
@@ -27,6 +30,7 @@ const PlayingCard = memo<IPlayingCardProps>(({
       className={clsx(s.playingCard, isCurrent && s.selected, className)}
       src={cardImageSrc}
       alt={cardString}
+      style={style}
     />
   );
 });

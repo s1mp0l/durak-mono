@@ -1,4 +1,4 @@
-import { type TouchEventHandler, useRef, useState } from "react";
+import { type PointerEventHandler, useRef, useState } from "react";
 import { throttle } from "@telegram-apps/telegram-ui/dist/helpers/fuctions";
 import s from "@/modules/game/components/PlayerHand/PlayerHand.module.scss";
 import { TABLE_TOP_CONTAINER_ID } from "@/modules/game/utils/lib/constants.ts";
@@ -132,24 +132,19 @@ const useCardDragging = () => {
   /* --- */
 
   /* EVENT HANDLERS */
-  const handleTouchStart: TouchEventHandler<HTMLImageElement> = (e) => {
-    const touch = e.touches[0];
-    checkIfNewCardSelected(touch.clientX, touch.clientY);
+  const handlePointerDown: PointerEventHandler<HTMLImageElement> = (e) => {
+    e.currentTarget.setPointerCapture(e.pointerId);
+    checkIfNewCardSelected(e.clientX, e.clientY);
   };
 
-  const handleTouchMove: TouchEventHandler<HTMLImageElement> = throttle((e) => {
-    const touch = e.touches[0];
-    handleCardMove(touch.clientX, touch.clientY);
+  const handlePointerMove: PointerEventHandler<HTMLImageElement> = throttle((e) => {
+    handleCardMove(e.clientX, e.clientY);
   }, 20);
 
-  const handleTouchEnd: TouchEventHandler<HTMLImageElement> = (e) => {
-    const touch = e.changedTouches[0];
-    if (!touch) {
-      return;
-    }
+  const handlePointerUp: PointerEventHandler<HTMLImageElement> = (e) => {
+    e.currentTarget.releasePointerCapture(e.pointerId);
 
-    // handle card drop onto table
-    if (checkIfIsAboveTableTop(touch.clientX, touch.clientY) && username) {
+    if (checkIfIsAboveTableTop(e.clientX, e.clientY) && username) {
       if (player.action === "defend") {
         makeDefensiveMove();
       } else {
@@ -164,9 +159,9 @@ const useCardDragging = () => {
   return {
     selectedCardRef,
     playerHandElementRef,
-    handleTouchStart,
-    handleTouchMove,
-    handleTouchEnd,
+    handlePointerDown,
+    handlePointerMove,
+    handlePointerUp,
   };
 };
 

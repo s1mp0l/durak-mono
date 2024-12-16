@@ -1,10 +1,12 @@
 .playerHand {
   position: fixed;
-  width: 100%;
+  width: 80%;
   height: var(--max-card-height-static);
   bottom: 10% !important;
   display: flex;
   align-items: center;
+  touch-action: none;
+  left: 5%;
 }
 
 .moving {
@@ -12,12 +14,6 @@
 }
 
 .playerCard {
-  $n: 20;
-  @for $i from 1 through $n {
-    &:nth-child(#{$i}) {
-      left: 10% * $i;
-      transition: transform ease-in-out 0.1s;
-      --cardRotate: calc(-45deg + (15deg * #{$i}));
-    }
-  }
+  -webkit-user-drag: none;
+  transition: transform ease-in-out 0.1s;
 }

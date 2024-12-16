@@ -5,11 +5,13 @@ import { IWithClassname } from "@/shared/utils/types/IWithClassname.ts";
 
 const cardBackSrc = "/icons/cards/back.svg";
 
-const StaticBackCard = memo<IWithClassname>(({
+const StaticBackCard = memo<IWithClassname & { style?: React.CSSProperties }>(({
   className,
+  style,
 }) => (
   <img
     className={clsx(s.playingCard, className)}
+    style={style}
     src={cardBackSrc}
     alt={"Hidden Card"}
   />

@@ -18,7 +18,7 @@ const TopGamePanel = memo(() => {
 
   return (
     <div className={s.topPanel}>
-      <Button onClick={handleResign}>
+      <Button onClick={handleResign} style={{ backgroundColor: '#dc3545', color: 'white' }}>
         {"Resign"}
       </Button>
     </div>

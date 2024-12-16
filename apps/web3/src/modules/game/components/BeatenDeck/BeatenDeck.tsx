@@ -17,8 +17,6 @@ const BeatenDeck = memo(() => {
 
   const beatenDeckSize = initialDeckSize - deckSize - playerCards - tableTopSize;
 
-  // console.log(initialDeckSize, deckSize, playerCards, tableTopSize);
-
   return beatenDeckSize > 0 ? (
     <div className={s.beatenDeck}>
       {
