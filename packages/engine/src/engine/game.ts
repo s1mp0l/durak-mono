@@ -521,6 +521,13 @@ export class Game {
             );
         }
 
+        // check that the 'card' is not already covered
+        if (this.tableTop.get(this.getCardOnTableTopAt(pos)!)) {
+            throw new InvalidGameState(
+                "Card is already covered by another card.",
+            );
+        }
+
         const placedCard = cardFromString(this.getCardOnTableTopAt(pos)!);
         const coveringCard = cardFromString(card);
 
