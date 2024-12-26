@@ -1,4 +1,4 @@
-import {Card, CurrentAction, GameState, Player, PlayerGameState,} from "@durachok/transport/src/schemas/game";
+import {Card, CurrentAction, GameState, Player, PlayerGameState,} from "durak-transport/src/schemas/game";
 
 import {getRandomKey, shuffleArray} from "../utils";
 import {cardFromString, generateCardDeck} from "./card";

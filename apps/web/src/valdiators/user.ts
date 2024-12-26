@@ -2,7 +2,7 @@ import {
     UserEmailSchema,
     UserNameSchema,
     UserPasswordSchema,
-} from "@durachok/transport/src/schemas/user";
+} from "durak-transport/src/schemas/user";
 import { z } from "zod";
 
 export const UserRegistrationSchema = z.object({

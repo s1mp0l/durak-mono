@@ -5,8 +5,8 @@ import {
     LobbyMessageSchema,
     StateUpdateMessageSchema,
     VictoryMessageSchema,
-} from "@durachok/transport/src/request/socket";
-import { MessageSchema } from "@durachok/transport/src/schemas/lobby";
+} from "durak-transport/src/request/socket";
+import { MessageSchema } from "durak-transport/src/schemas/lobby";
 import { z } from "zod";
 import { createSimpleConfig } from "zod-sockets";
 

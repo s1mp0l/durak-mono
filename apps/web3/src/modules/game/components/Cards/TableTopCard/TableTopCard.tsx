@@ -2,7 +2,7 @@ import { memo } from "react";
 import { getCardImageSrc } from "@/modules/game/components/Cards/utils.ts";
 import { clsx } from "clsx";
 import s from "./TableTopCard.module.css";
-import { IWithClassname } from "@/shared/utils/types/IWithClassname.ts";
+import { IWithClassname } from "durak-enginetypes/IWithClassname.ts";
 
 interface ITableTopCardProps extends IWithClassname {
   cardString: string;

@@ -1,4 +1,4 @@
-import { TExplicitAny } from "@/shared/utils/types/TAny.ts";
+import { TExplicitAny } from "durak-enginetypes/TAny.ts";
 
 type TAnyObject = Record<string, TExplicitAny>
 

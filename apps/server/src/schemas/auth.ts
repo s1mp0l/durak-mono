@@ -1,4 +1,4 @@
-import { UserSchema } from "@durachok/transport/src/schemas/user";
+import { UserSchema } from "durak-transport/src/schemas/user";
 import { z } from "zod";
 
 export const RawTokenPayload = z.object({

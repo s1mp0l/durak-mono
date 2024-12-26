@@ -1,7 +1,7 @@
 import {
     GameSettings,
     GameSettingsSchema,
-} from "@durachok/transport/src/request";
+} from "durak-transport/src/request";
 import { css } from "@emotion/css";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";

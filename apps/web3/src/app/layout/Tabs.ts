@@ -1,4 +1,4 @@
-import { TComponent } from "@/shared/utils/types/TComponent.ts";
+import { TComponent } from "durak-enginetypes/TComponent.ts";
 import { HeartsIcon } from "@/shared/Icons/HeartsIcon/HeartsIcon.tsx";
 import { SpadesIcon } from "@/shared/Icons/SpadesIcon/SpadesIcon.tsx";
 import { DiamondsIcon } from "@/shared/Icons/DiamondsIcon/DiamondsIcon.tsx";

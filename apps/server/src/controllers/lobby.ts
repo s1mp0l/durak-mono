@@ -1,13 +1,14 @@
-import { GameSettings, LobbyInfo } from "@durachok/transport/src/request";
+import { GameSettings, LobbyInfo } from "durak-transport/src/request";
 import { TRPCError } from "@trpc/server";
 import { customAlphabet } from "nanoid";
-import { CardSuits, shuffleArray } from "shared";
+import { shuffleArray } from "durak-engine/src/utils";
 import { Logger } from "pino";
 
 import Lobbies, { PopulatedGame } from "../models/game.model";
 import { Lobby, LobbySchema, Player } from "../schemas/lobby";
 import { assert, isDef } from "../utils";
 import { CommonService } from "./common";
+import { CardSuits } from "durak-engine/src/engine/consts";
 
 export class LobbyService {
     public constructor(

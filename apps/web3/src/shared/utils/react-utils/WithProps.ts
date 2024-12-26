@@ -1,5 +1,5 @@
 import { ComponentType, createElement, type JSX } from "react";
-import { TAnyObject } from "@/shared/utils/types/TAnyObject.ts";
+import { TAnyObject } from "durak-enginetypes/TAnyObject.ts";
 
 /* eslint-disable  react/display-name */
 const withProps = <P1 extends TAnyObject>(component: ComponentType<P1> | keyof JSX.IntrinsicElements) =>

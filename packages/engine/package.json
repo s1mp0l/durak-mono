@@ -1,15 +1,19 @@
 {
-    "name": "@durachok/engine",
+    "name": "durak-engine",
     "version": "1.0.0",
     "description": "Shared code between durak cards API and clients.",
+    "main": "dist/index.js",
+    "types": "dist/index.d.ts",
     "scripts": {
+        "build": "tsc",
+        "clean": "rimraf dist",
         "fmt": "prettier --write .",
         "test": "vitest run"
     },
     "repository": "https://github.com/s1mp0l/durak-mono.git",
     "author": "s1mp0l",
     "dependencies": {
-        "@durachok/transport": "file:./../transport"
+        "durak-transport": "1.0.0"
     },
     "devDependencies": {
         "@trivago/prettier-plugin-sort-imports": "^4.3.0",

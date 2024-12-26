@@ -1,4 +1,4 @@
-import type {Action, GameState} from "@durachok/transport/src/schemas/game";
+import type {Action, GameState} from "durak-transport/src/schemas/game";
 
 import InvalidHistoryState from "./errors/InvalidHistoryState";
 

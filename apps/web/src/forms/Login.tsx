@@ -1,4 +1,4 @@
-import { UserEmailSchema } from "@durachok/transport/src/schemas/user";
+import { UserEmailSchema } from "durak-transport/src/schemas/user";
 import { css } from "@emotion/css";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";

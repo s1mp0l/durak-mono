@@ -2,7 +2,7 @@ import {
     UserAuthResponseSchema,
     UserLoginSchema,
     UserRegistrationSchema,
-} from "@durachok/transport/src/request/user";
+} from "durak-transport/src/request/user";
 import { TRPCError } from "@trpc/server";
 
 import { ENV } from "../../config";

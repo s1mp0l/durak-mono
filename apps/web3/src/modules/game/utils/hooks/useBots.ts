@@ -1,7 +1,7 @@
-import { Game } from "@durachok/engine";
+import { Game } from "durak-engine";
 import { range } from "@telegram-apps/telegram-ui/dist/helpers/array";
-import { Player } from "@durachok/transport/src/schemas/game";
-import { isNil } from "@/shared/utils/react-utils/IsNil.ts";
+import { Player } from "durak-transport/src/schemas/game";
+import { isNil } from "@/shared/utils/react-utils/IsNil";
 
 const makeAllPossibleDefendingMoves = (bot: Player, game: Game): boolean => {
   const tableTopToCover = [...game.tableTop.keys()];

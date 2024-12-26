@@ -1,5 +1,5 @@
+import { getNotNil } from "@/shared/utils/react-utils/IsNil";
 import { useInitData } from "@telegram-apps/sdk-react";
-import { getNotNil } from "@/shared/utils/react-utils/IsNil.ts";
 
 const usePlayerUserName = () => {
   const initData = getNotNil(useInitData(), ["usePlayerUserName"], "initData");

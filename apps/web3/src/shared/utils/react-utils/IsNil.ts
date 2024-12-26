@@ -1,6 +1,6 @@
 import { TNil } from "../types/TNil.ts";
-import { TExplicitAny } from "@/shared/utils/types/TAny.ts";
-import { TArrayNotEmpty } from "@/shared/utils/types/TArrayMinLength.ts";
+import { TExplicitAny } from "durak-enginetypes/TAny.ts";
+import { TArrayNotEmpty } from "durak-enginetypes/TArrayMinLength.ts";
 
 const isNil = (value: TExplicitAny): value is TNil => value === null || value === undefined;
 

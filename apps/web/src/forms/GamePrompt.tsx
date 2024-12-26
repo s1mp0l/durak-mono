@@ -1,5 +1,5 @@
-import { LobbyInfo } from "@durachok/transport/src/request";
-import { UserNameSchema } from "@durachok/transport/src/schemas/user";
+import { LobbyInfo } from "durak-transport/src/request";
+import { UserNameSchema } from "durak-transport/src/schemas/user";
 import { css } from "@emotion/css";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { motion } from "framer-motion";

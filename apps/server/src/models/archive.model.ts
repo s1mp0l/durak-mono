@@ -1,7 +1,8 @@
 import mongoose, { Document, Schema } from "mongoose";
-import { GameState, HistoryState } from "shared";
+import { HistoryState } from "durak-engine";
 
 import { IUser } from "./user.model";
+import { GameState } from "durak-transport/src/schemas/game";
 
 export interface IArchivedGame extends Document {
     maxPlayers: number;
@@ -39,7 +40,7 @@ const ArchivedGameSchema = new Schema<IArchivedGame>({
                     },
                     deck: { type: [String] },
                     victory: { type: Boolean },
-                    trumpCard: {
+                    trump: {
                         type: {
                             value: { type: Number },
                             suit: { type: String },

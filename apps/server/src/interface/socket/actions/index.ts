@@ -1,8 +1,8 @@
-import { PlayerMoveSchema } from "@durachok/transport/src/schemas/game";
+import { PlayerMoveSchema } from "durak-transport/src/schemas/game";
 import {
     GamePassPhraseSchema,
     GamePinSchema,
-} from "@durachok/transport/src/schemas/lobby";
+} from "durak-transport/src/schemas/lobby";
 import { z } from "zod";
 import { ActionsFactory } from "zod-sockets";
 

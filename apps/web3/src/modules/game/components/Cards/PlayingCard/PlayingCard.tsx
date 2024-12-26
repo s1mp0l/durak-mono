@@ -1,7 +1,7 @@
 import { memo } from "react";
 import s from "./PlayingCard.module.css";
 import { clsx } from "clsx";
-import { IWithClassname } from "@/shared/utils/types/IWithClassname.ts";
+import { IWithClassname } from "durak-enginetypes/IWithClassname.ts";
 import { getCardImageSrc } from "@/modules/game/components/Cards/utils.ts";
 import { CSSProperties } from "react";
 

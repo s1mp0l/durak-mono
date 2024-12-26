@@ -1,4 +1,4 @@
-import { UserUpdateSchema } from "@durachok/transport/src/request";
+import { UserUpdateSchema } from "durak-transport/src/request";
 
 import { router, userProcedure } from "../../lib/trpc";
 

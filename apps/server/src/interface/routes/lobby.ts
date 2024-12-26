@@ -3,7 +3,7 @@ import {
     GameCreateRequestSchema,
     GameJoinRequestSchema,
     NameFreeInLobbyRequestSchema,
-} from "@durachok/transport/src/request";
+} from "durak-transport/src/request";
 import { TRPCError } from "@trpc/server";
 
 import {

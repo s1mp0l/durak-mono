@@ -1,7 +1,7 @@
-import { GameStatus } from "@durachok/transport/src/schemas/game";
-import { Message } from "@durachok/transport/src/schemas/lobby";
+import { GameState, GameStatus } from "durak-transport/src/schemas/game";
+import { Message } from "durak-transport/src/schemas/lobby";
 import mongoose, { Document, Schema } from "mongoose";
-import { GameState, HistoryState } from "shared";
+import { HistoryState } from "durak-engine";
 
 import { Player } from "../schemas/lobby";
 import { IUser } from "./user.model";
@@ -95,7 +95,7 @@ const GameSchema = new Schema<IGame>({
                     },
                     deck: { type: [String] },
                     victory: { type: Boolean, default: false },
-                    trumpCard: {
+                    trump: {
                         type: {
                             value: { type: Number },
                             suit: { type: String },

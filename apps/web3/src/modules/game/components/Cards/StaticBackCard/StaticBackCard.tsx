@@ -1,7 +1,7 @@
 import { memo } from "react";
 import { clsx } from "clsx";
 import s from "@/modules/game/components/Cards/PlayingCard/PlayingCard.module.css";
-import { IWithClassname } from "@/shared/utils/types/IWithClassname.ts";
+import { IWithClassname } from "durak-enginetypes/IWithClassname.ts";
 
 const cardBackSrc = "/icons/cards/back.svg";
 

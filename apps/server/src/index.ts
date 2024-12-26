@@ -31,7 +31,7 @@ app.use((_, res, next) => {
 });
 app.use(
     cors({
-        origin: ["http://localhost:5173", "http://localhost:4173", APP_URL],
+        origin: ["http://localhost:5173", "http://localhost:5174", "http://localhost:4173", APP_URL],
     }),
 );
 app.use(express.urlencoded({ extended: false }));

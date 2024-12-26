@@ -3,7 +3,6 @@
   "private": true,
   "version": "0.0.1",
   "type": "module",
-  "homepage": "https://s1mp0l.github.io/durak-mono",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -13,8 +12,8 @@
     "predeploy": "npm run build"
   },
   "dependencies": {
-    "@durachok/engine": "file:./../../packages/engine",
-    "@durachok/transport": "file:./../../packages/transport",
+    "durak-engine": "1.0.0",
+    "durak-transport": "1.0.0",
     "@telegram-apps/react-router-integration": "^1.0.0",
     "@telegram-apps/sdk-react": "^1.1.3",
     "@telegram-apps/telegram-ui": "^2.1.5",
@@ -37,8 +36,6 @@
     "eslint": "^8.57.0",
     "eslint-import-resolver-typescript": "^3.6.1",
     "eslint-plugin-react": "^7.34.1",
-    "gh-pages": "^6.1.1",
-    "globals": "^15.2.0",
     "sass": "^1.77.8",
     "scss": "^0.2.4",
     "typescript": "^5.4.5",

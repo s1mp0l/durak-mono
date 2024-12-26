@@ -1,9 +1,9 @@
-import { GameStatusSchema } from "@durachok/transport/src/schemas/game";
+import { GameStatusSchema } from "durak-transport/src/schemas/game";
 import {
     GamePassPhraseSchema,
     GamePinSchema,
     MessageSchema,
-} from "@durachok/transport/src/schemas/lobby";
+} from "durak-transport/src/schemas/lobby";
 import { z } from "zod";
 
 import { DBUserSchema } from "./user";

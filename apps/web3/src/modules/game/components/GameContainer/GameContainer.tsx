@@ -1,6 +1,6 @@
 import s from "./GameContainer.module.css";
 import { GameContext } from "../../utils/context/GameContext";
-import { Game } from "@durachok/engine";
+import { Game } from "durak-engine/src/engine/game";
 import { usePlayerUserName } from "@/modules/game/utils/hooks/usePlayerUserName.ts";
 import { useCallback, useMemo, useState } from "react";
 import { CardsField } from "../CardsField/CardsField";

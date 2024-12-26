@@ -1,4 +1,4 @@
-import { UserStatistics } from "@durachok/transport/src/schemas/user";
+import { UserStatistics } from "durak-transport/src/schemas/user";
 import mongoose, { Document, Schema } from "mongoose";
 
 export interface IUser extends Document {

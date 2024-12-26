@@ -1,5 +1,5 @@
 {
-  "name": "@durachok/web",
+  "name": "durak-web",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -11,7 +11,8 @@
     "fmt": "prettier --write src"
   },
   "dependencies": {
-    "@durachok/transport": "file:./../../packages/transport",
+    "durak-transport": "1.0.0",
+    "durak-engine": "1.0.0",
     "@emotion/css": "^11.11.2",
     "@emotion/react": "^11.11.4",
     "@emotion/styled": "^11.11.5",
@@ -37,7 +38,6 @@
     "react-loader-spinner": "6.1.6",
     "react-transition-group": "^4.4.5",
     "react-virtuoso": "^4.7.12",
-    "shared": "file:./../../packages/engine",
     "socket.io-client": "4.7.5",
     "superjson": "^2.2.1",
     "use-sound": "^4.0.3",
