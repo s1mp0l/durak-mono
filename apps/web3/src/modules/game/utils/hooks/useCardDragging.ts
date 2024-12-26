@@ -6,6 +6,7 @@ import { useGame } from "@/modules/game/utils/hooks/useGame.ts";
 import { usePlayerUserName } from "@/modules/game/utils/hooks/usePlayerUserName.ts";
 import { checkDOMReactContainsPoint } from "@/modules/game/utils/lib/utils.ts";
 import { range } from "@telegram-apps/telegram-ui/dist/helpers/array";
+import { dispatchErrorForBoundary } from "../../components/ErrorBoundary/ErrorBoundary";
 
 const useCardDragging = () => {
   /* INIT DATA */
@@ -104,15 +105,19 @@ const useCardDragging = () => {
       return;
     }
 
+    let moveSuccessful = false;
     range(0, 5).forEach((pos) => {
       try {
         game.coverCardOnTableTop(cardElement.id, pos);
+        moveSuccessful = true;
       } catch (e: unknown) {
-        console.log((e as Error).message);
+        dispatchErrorForBoundary(e as Error);
       }
     });
 
-    updateGame();
+    if (moveSuccessful) {
+      updateGame();
+    }
   };
 
   const makeAttackingMove = () => {
@@ -123,11 +128,10 @@ const useCardDragging = () => {
 
     try {
       game.addCardToTableTop(username, cardElement.id);
+      updateGame();
     } catch (e: unknown) {
-      console.log((e as Error).message);
+      dispatchErrorForBoundary(e as Error);
     }
-
-    updateGame();
   };
   /* --- */
 
@@ -144,15 +148,19 @@ const useCardDragging = () => {
   const handlePointerUp: PointerEventHandler<HTMLImageElement> = (e) => {
     e.currentTarget.releasePointerCapture(e.pointerId);
 
-    if (checkIfIsAboveTableTop(e.clientX, e.clientY) && username) {
-      if (player.action === "defend") {
-        makeDefensiveMove();
-      } else {
-        makeAttackingMove();
+    try {
+      if (checkIfIsAboveTableTop(e.clientX, e.clientY) && username) {
+        if (player.action === "defend") {
+          makeDefensiveMove();
+        } else {
+          makeAttackingMove();
+        }
       }
+    } catch (e: unknown) {
+      dispatchErrorForBoundary(e as Error);
+    } finally {
+      resetSelectedCard();
     }
-
-    resetSelectedCard();
   };
   /* --- */
 

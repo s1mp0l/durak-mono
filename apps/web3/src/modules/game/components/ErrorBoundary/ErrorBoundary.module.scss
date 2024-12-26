@@ -1,0 +1,38 @@
+.errorContainer {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  background: rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+  padding: 1rem;
+  border-radius: 8px;
+  animation: fadeInOut 3s ease-in-out;
+  opacity: 0;
+}
+
+.errorMessage {
+  color: #dc3545;
+  font-size: 1.2rem;
+  text-align: center;
+  font-weight: 600;
+}
+
+@keyframes fadeInOut {
+  0% {
+    opacity: 1;
+  }
+
+  30% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}

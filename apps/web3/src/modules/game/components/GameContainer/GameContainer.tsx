@@ -6,6 +6,7 @@ import { useCallback, useMemo, useState } from "react";
 import { CardsField } from "../CardsField/CardsField";
 import { TopGamePanel } from "@/modules/game/components/TopGamePanel/TopGamePanel.tsx";
 import { BottomGamePanel } from "@/modules/game/components/BottomGamePanel/BottomGamePanel.tsx";
+import { ErrorBoundary } from "../ErrorBoundary/ErrorBoundary";
 
 const GameContainer = () => {
   const username = usePlayerUserName();
@@ -33,15 +34,17 @@ const GameContainer = () => {
   /* --- */
 
   return (
-    <GameContext.Provider value={gameState}>
-      <div className={s.gameContainer}>
-        <TopGamePanel />
+    <ErrorBoundary>
+      <GameContext.Provider value={gameState}>
+        <div className={s.gameContainer}>
+          <TopGamePanel />
 
-        <CardsField />
+          <CardsField />
 
-        <BottomGamePanel />
-      </div>
-    </GameContext.Provider>
+          <BottomGamePanel />
+        </div>
+      </GameContext.Provider>
+    </ErrorBoundary>
   );
 };
 
