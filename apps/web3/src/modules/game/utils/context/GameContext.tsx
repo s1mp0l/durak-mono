@@ -1,6 +1,6 @@
 import { createContext } from "react";
 import { Game } from "durak-engine";
-import { TVoidFn } from "durak-enginetypes/TVoidFn.ts";
+import { TVoidFn } from "@/shared/utils/types/TVoidFn";
 
 interface IGameContent {
   game: Game | null;

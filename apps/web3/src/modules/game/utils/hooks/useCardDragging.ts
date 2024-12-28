@@ -24,6 +24,8 @@ const useCardDragging = () => {
   const username = usePlayerUserName();
 
   const player = game.getPlayer(username);
+
+  const [isMouseDown, setIsMouseDown] = useState(false);
   /* --- */
 
   /* HELPERS */
@@ -137,15 +139,29 @@ const useCardDragging = () => {
 
   /* EVENT HANDLERS */
   const handlePointerDown: PointerEventHandler<HTMLImageElement> = (e) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) {
+      return;
+    }
+
+    setIsMouseDown(true);
     e.currentTarget.setPointerCapture(e.pointerId);
     checkIfNewCardSelected(e.clientX, e.clientY);
   };
 
   const handlePointerMove: PointerEventHandler<HTMLImageElement> = throttle((e) => {
+    if (e.pointerType === 'mouse' && !isMouseDown) {
+      return;
+    }
+
     handleCardMove(e.clientX, e.clientY);
   }, 20);
 
   const handlePointerUp: PointerEventHandler<HTMLImageElement> = (e) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) {
+      return;
+    }
+
+    setIsMouseDown(false);
     e.currentTarget.releasePointerCapture(e.pointerId);
 
     try {
