@@ -19,7 +19,7 @@
        "build": "yarn workspaces run build",
        "clean": "yarn workspaces run clean",
        "dev:web3": "yarn workspace @durachok/web3 dev",
-       "dev:server": "yarn workspace @durachok/server dev",
+       "dev:web3-server": "yarn workspace @durachok/web3-server dev",
        "build:all": "yarn workspaces run build"
     },
     "private": true,
