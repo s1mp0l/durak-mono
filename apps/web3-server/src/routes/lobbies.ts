@@ -1,7 +1,7 @@
 import { Router, Request, Response } from 'express';
 import { LobbyService } from '../services/LobbyService';
 import { logger } from '../utils/logger';
-import { GameSettings } from '../models/types';
+import { GameSettings } from 'durak-transport';
 
 const router = Router();
 const lobbyService = new LobbyService();
@@ -32,14 +32,14 @@ router.post('/', async (req: Request, res: Response) => {
       settings || defaultSettings
     );
     
-    res.status(201).json({
+    return res.status(201).json({
       success: true,
       data: lobby
     });
     
   } catch (error) {
     logger.error('Error creating lobby:', error);
-    res.status(500).json({
+    return res.status(500).json({
       error: 'Failed to create lobby'
     });
   }
@@ -53,14 +53,14 @@ router.get('/', async (req: Request, res: Response) => {
   try {
     const lobbies = await lobbyService.getActiveLobbies();
     
-    res.json({
+    return res.json({
       success: true,
       data: lobbies
     });
     
   } catch (error) {
     logger.error('Error getting lobbies:', error);
-    res.status(500).json({
+    return res.status(500).json({
       error: 'Failed to get lobbies'
     });
   }
@@ -88,14 +88,14 @@ router.get('/:pin', async (req: Request, res: Response) => {
       });
     }
     
-    res.json({
+    return res.json({
       success: true,
       data: lobby
     });
     
   } catch (error) {
     logger.error('Error getting lobby by PIN:', error);
-    res.status(500).json({
+    return res.status(500).json({
       error: 'Failed to get lobby'
     });
   }
@@ -142,7 +142,7 @@ router.post('/:pin/join', async (req: Request, res: Response) => {
     // Return updated lobby
     const updatedLobby = await lobbyService.findLobbyById(lobby.id);
     
-    res.json({
+    return res.json({
       success: true,
       data: updatedLobby
     });
@@ -159,7 +159,7 @@ router.post('/:pin/join', async (req: Request, res: Response) => {
       }
     }
     
-    res.status(500).json({
+    return res.status(500).json({
       error: 'Failed to join lobby'
     });
   }
@@ -203,14 +203,14 @@ router.post('/:pin/leave', async (req: Request, res: Response) => {
       });
     }
     
-    res.json({
+    return res.json({
       success: true,
       message: 'Successfully left lobby'
     });
     
   } catch (error) {
     logger.error('Error leaving lobby:', error);
-    res.status(500).json({
+    return res.status(500).json({
       error: 'Failed to leave lobby'
     });
   }
@@ -254,14 +254,14 @@ router.put('/:pin/status', async (req: Request, res: Response) => {
       });
     }
     
-    res.json({
+    return res.json({
       success: true,
       message: `Lobby status updated to ${status}`
     });
     
   } catch (error) {
     logger.error('Error updating lobby status:', error);
-    res.status(500).json({
+    return res.status(500).json({
       error: 'Failed to update lobby status'
     });
   }

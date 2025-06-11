@@ -70,5 +70,5 @@ async function testLobbyAPI() {
   }
 }
 
-// Запуск тестов
+// Run tests
 testLobbyAPI(); 

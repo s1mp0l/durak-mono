@@ -1,11 +1,18 @@
 import { WebSocketServer, WebSocket } from 'ws';
 import { IncomingMessage } from 'http';
+import { ClientEvent, ServerEvent, WebSocketMessage } from 'durak-transport';
 
 import { logger } from '../utils/logger';
 import { safeJsonParse, createWebSocketMessage } from '../utils/helpers';
-import { ClientEvent, ServerEvent, AuthenticatedWebSocket, WebSocketMessage } from '../models/events';
 import { LobbyHandler } from './handlers/lobby';
 import { GameHandler } from './handlers/game';
+
+// Extended WebSocket interface
+export interface AuthenticatedWebSocket extends WebSocket {
+  id?: string;
+  playerId?: string;
+  lobbyPin?: string;
+}
 
 export class WebSocketHandler {
   private wss: WebSocketServer;

@@ -1,6 +1,6 @@
-import { AuthenticatedWebSocket, ClientEvent } from '../../models/events';
+import { ClientEvent } from 'durak-transport';
 import { logger } from '../../utils/logger';
-import { WebSocketHandler } from '../WebSocketServer';
+import { WebSocketHandler, AuthenticatedWebSocket } from '../WebSocketServer';
 
 export class GameHandler {
   private wsHandler: WebSocketHandler;

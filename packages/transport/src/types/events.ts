@@ -1,7 +1,7 @@
-import { WebSocket } from 'ws';
-import { PlayerMove, PlayerGameState, LobbyPlayer, Message, Lobby } from './types';
+import { PlayerMove, PlayerGameState } from './game';
+import { LobbyPlayer, Message, Lobby } from './lobby';
 
-// CLIENT -> SERVER
+// CLIENT -> SERVER EVENTS
 
 export interface LobbyJoinEvent {
   type: 'lobby:join';
@@ -64,7 +64,7 @@ export type ClientEvent =
   | GameResignEvent 
   | GamePassEvent;
 
-// SERVER -> CLIENT
+// SERVER -> CLIENT EVENTS
 
 export interface LobbyJoinedEvent {
   type: 'lobby:joined';
@@ -161,16 +161,10 @@ export type ServerEvent =
   | ErrorEvent 
   | ConnectionCloseEvent;
 
-// TYPES
+// WEBSOCKET TYPES
 
 export interface WebSocketMessage<T = any> {
   type: string;
   data: T;
   timestamp: number;
-}
-
-export interface AuthenticatedWebSocket extends WebSocket {
-  id?: string;
-  playerId?: string;
-  lobbyPin?: string;
-}
+} 

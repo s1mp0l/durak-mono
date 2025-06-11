@@ -1,5 +1,5 @@
 import { pool } from '../config/database';
-import { Lobby, LobbyPlayer, GameStatus, GameSettings } from '../models/types';
+import { Lobby, LobbyPlayer, GameStatus, GameSettings } from 'durak-transport';
 import { createLobbyPin } from '../utils/helpers';
 import { logger } from '../utils/logger';
 
