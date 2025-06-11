@@ -2,6 +2,7 @@ import type { ComponentType, JSX } from "react";
 import { GreetingPage } from "@/pages/GreetingPage/GreetingPage.tsx";
 import { IndexPage } from "@/pages/demo/IndexPage/IndexPage.tsx";
 import { GamePage } from "@/pages/GamePage/GamePage.tsx";
+import { OnlinePage } from "@/pages/OnlinePage/OnlinePage.tsx";
 import { InitDataPage } from "@/pages/demo/InitDataPage/InitDataPage.tsx";
 import { ThemeParamsPage } from "@/pages/demo/ThemeParamsPage/ThemeParamsPage.tsx";
 import { LaunchParamsPage } from "@/pages/demo/LaunchParamsPage/LaunchParamsPage.tsx";
@@ -17,9 +18,7 @@ interface Route {
 
 export const routes: Route[] = [
   { index: true, Component: GreetingPage },
-  // { path: "/offline", Component: GamePage },
-  // { path: "/online", Component: GamePage },
-  // TODO CHANGE COMP
+  { path: "/online", Component: OnlinePage },
   { path: "/profile", Component: IndexPage },
 
   // TODO DROP
@@ -36,5 +35,4 @@ export const routes: Route[] = [
 
 export const routesNoLayout: Route[] = [
   { path: "/offline", Component: GamePage },
-  { path: "/online", Component: GamePage },
 ];
