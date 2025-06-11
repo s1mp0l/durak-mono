@@ -47,6 +47,43 @@ yarn dev
 
 ## 📡 API
 
+### REST API
+
+Базовый URL: `http://localhost:3001/api`
+
+#### Лобби endpoints
+
+- `POST /lobbies` - Создание нового лобби
+- `GET /lobbies` - Получение списка активных лобби
+- `GET /lobbies/:pin` - Получение лобби по PIN
+- `POST /lobbies/:pin/join` - Присоединение к лобби
+- `POST /lobbies/:pin/leave` - Выход из лобби
+- `PUT /lobbies/:pin/status` - Обновление статуса лобби
+
+#### Примеры использования
+
+**Создание лобби:**
+
+```bash
+curl -X POST http://localhost:3001/api/lobbies \
+  -H "Content-Type: application/json" \
+  -d '{"maxPlayers": 4, "settings": {"randomisePlayerOrder": true}}'
+```
+
+**Присоединение к лобби:**
+
+```bash
+curl -X POST http://localhost:3001/api/lobbies/ABC123/join \
+  -H "Content-Type: application/json" \
+  -d '{"playerName": "Player1", "playerId": "player_123"}'
+```
+
+**Получение лобби по PIN:**
+
+```bash
+curl http://localhost:3001/api/lobbies/ABC123
+```
+
 ### WebSocket подключение
 
 Подключение: `ws://localhost:3001/ws`
@@ -155,8 +192,11 @@ src/
 
 ## 📝 TODO
 
-- [ ] Реализация системы лобби
+- [x] Реализация системы лобби
+- [x] REST API для управления лобби
+- [x] Автоматическая очистка неактивных лобби
 - [ ] Интеграция с durak-engine
+- [ ] WebSocket события для лобби
 - [ ] Валидация ходов игроков
 - [ ] Обработка race conditions
 - [ ] Система переподключений

@@ -7,6 +7,8 @@ import { serverConfig } from './config/server';
 import { connectDB, closeDB } from './config/database';
 import { logger } from './utils/logger';
 import { WebSocketHandler } from './websocket/WebSocketServer';
+import { CleanupService } from './utils/cleanup';
+import lobbiesRouter from './routes/lobbies';
 
 async function startServer() {
   try {
@@ -32,6 +34,9 @@ async function startServer() {
       });
     });
 
+    // API routes
+    app.use('/api/lobbies', lobbiesRouter);
+
     // Create HTTP server
     const server = createServer(app);
 
@@ -45,6 +50,10 @@ async function startServer() {
     const wsHandler = new WebSocketHandler(wss);
     wsHandler.initialize();
 
+    // Initialize cleanup service
+    const cleanupService = new CleanupService();
+    cleanupService.start();
+
     // Start server
     server.listen(serverConfig.port, () => {
       logger.info(`🚀 Durak Web3 Server started on port ${serverConfig.port}`);
@@ -56,6 +65,9 @@ async function startServer() {
     // Graceful shutdown
     const shutdown = async () => {
       logger.info('🛑 Received shutdown signal, closing server...');
+      
+      // Stop cleanup service
+      cleanupService.stop();
       
       server.close(() => {
         logger.info('📡 HTTP server closed');
