@@ -16,6 +16,7 @@ import { Navigate, Route, Router, Routes } from "react-router-dom";
 
 import { routes, routesNoLayout } from "@/app/navigation/routes.tsx";
 import { Layout } from "@/app/layout/Layout.tsx";
+import { GameProvider } from "@/modules/game/context/GameContext";
 
 export const App: FC = () => {
   const lp = useLaunchParams();
@@ -54,17 +55,19 @@ export const App: FC = () => {
       appearance={miniApp.isDark ? "dark" : "light"}
       platform={["macos", "ios"].includes(lp.platform) ? "ios" : "base"}
     >
-      <Router location={location} navigator={reactNavigator}>
-        <Routes>
-          <Route path={"/"} element={<Layout />}>
-            {routes.map((route) => <Route key={`route ${route.path}`} {...route} />)}
+      <GameProvider>
+        <Router location={location} navigator={reactNavigator}>
+          <Routes>
+            <Route path={"/"} element={<Layout />}>
+              {routes.map((route) => <Route key={`route ${route.path}`} {...route} />)}
 
-            <Route path={"*"} element={<Navigate to={"/greeting"} />} />
-          </Route>
+              <Route path={"*"} element={<Navigate to={"/greeting"} />} />
+            </Route>
 
-          {routesNoLayout.map((route) => <Route key={`route ${route.path}`} {...route} />)}
-        </Routes>
-      </Router>
+            {routesNoLayout.map((route) => <Route key={`route ${route.path}`} {...route} />)}
+          </Routes>
+        </Router>
+      </GameProvider>
     </AppRoot>
   );
 };

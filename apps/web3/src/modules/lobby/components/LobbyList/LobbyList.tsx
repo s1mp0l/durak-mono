@@ -1,15 +1,18 @@
 import { Text, Button, Section } from '@telegram-apps/telegram-ui';
-import { useLobbies } from '../../hooks/useLobbies';
-import { LobbyCard } from '../LobbyCard/LobbyCard';
+import { useLobbies } from '@/modules/lobby';
+import { LobbyCard } from '@/modules/lobby';
 
 interface LobbyListProps {
   onJoinLobby: (pin: string) => void;
+  isLoading?: boolean;
 }
 
-export const LobbyList = ({ onJoinLobby }: LobbyListProps) => {
+export const LobbyList = ({ onJoinLobby, isLoading = false }: LobbyListProps) => {
   const { lobbies, loading, error, refreshLobbies } = useLobbies();
 
-  if (loading && lobbies.length === 0) {
+  const isLoadingState = loading || isLoading;
+
+  if (isLoadingState && lobbies.length === 0) {
     return (
       <div style={{ display: 'flex', justifyContent: 'center', padding: '40px' }}>
         <Text>Loading...</Text>
@@ -23,7 +26,7 @@ export const LobbyList = ({ onJoinLobby }: LobbyListProps) => {
         <Text style={{ color: 'var(--tg-theme-destructive-text-color)', marginBottom: '16px' }}>
           {error}
         </Text>
-        <Button mode="outline" onClick={refreshLobbies}>
+        <Button mode="outline" onClick={refreshLobbies} disabled={isLoading}>
           Try Again
         </Button>
       </div>
@@ -37,7 +40,7 @@ export const LobbyList = ({ onJoinLobby }: LobbyListProps) => {
         <Text style={{ color: 'var(--tg-theme-hint-color)', marginBottom: '16px' }}>
           Be the first to create a lobby!
         </Text>
-        <Button mode="filled" onClick={refreshLobbies}>
+        <Button mode="filled" onClick={refreshLobbies} disabled={isLoading}>
           Refresh
         </Button>
       </div>
@@ -48,19 +51,21 @@ export const LobbyList = ({ onJoinLobby }: LobbyListProps) => {
     <Section
       header={
         <div 
-        style={{ 
-          display: 'flex', 
-          justifyContent: 'space-between', 
-          alignItems: 'center', 
-          padding: '8px 24px',
-          borderBottom: '2px solid var(--tgui--outline)'
-        }}>
+          style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            padding: '8px 24px',
+            borderBottom: '2px solid var(--tgui--outline)'
+          }}
+        >
           <Text weight="2">Available Lobbies ({lobbies.length})</Text>
           <Button
             mode="outline"
             size="s"
             onClick={refreshLobbies}
-            loading={loading}
+            loading={isLoadingState}
+            disabled={isLoading}
           >
             Refresh
           </Button>
@@ -72,6 +77,7 @@ export const LobbyList = ({ onJoinLobby }: LobbyListProps) => {
           key={lobby.id}
           lobby={lobby}
           onJoin={onJoinLobby}
+          disabled={isLoading}
         />
       ))}
     </Section>

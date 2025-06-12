@@ -4,9 +4,10 @@ import { Lobby } from 'durak-transport';
 interface LobbyCardProps {
   lobby: Lobby;
   onJoin: (pin: string) => void;
+  disabled?: boolean;
 }
 
-export const LobbyCard = ({ lobby, onJoin }: LobbyCardProps) => {
+export const LobbyCard = ({ lobby, onJoin, disabled = false }: LobbyCardProps) => {
   const getStatusColor = (status: string) => {
     switch (status) {
       case 'waiting':
@@ -63,7 +64,7 @@ export const LobbyCard = ({ lobby, onJoin }: LobbyCardProps) => {
           <Button
             mode={canJoin ? 'filled' : 'outline'}
             size="s"
-            disabled={!canJoin}
+            disabled={!canJoin || disabled}
             onClick={() => onJoin(lobby.pin)}
           >
             {canJoin ? 'Join' : 'Full'}

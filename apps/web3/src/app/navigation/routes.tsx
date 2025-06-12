@@ -35,4 +35,5 @@ export const routes: Route[] = [
 
 export const routesNoLayout: Route[] = [
   { path: "/offline", Component: GamePage },
+  { path: "/game/:pin", Component: GamePage },
 ];
