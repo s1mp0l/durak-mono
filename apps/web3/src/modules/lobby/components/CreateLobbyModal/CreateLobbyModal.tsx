@@ -1,14 +1,11 @@
-import { useState } from 'react';
+import {ChangeEvent, FormEvent, useState} from 'react';
 import { 
   Button,
-  Input,
   Text,
-  Section,
-  Cell,
-  FixedLayout
+  FixedLayout, 
 } from '@telegram-apps/telegram-ui';
-import { useCreateLobby } from '../../hooks/useCreateLobby';
-import { CreateLobbyFormData } from '../../types';
+import { useCreateLobby } from '@/modules/lobby';
+import { Input } from '@/shared/components/Input/Input';
 
 interface CreateLobbyModalProps {
   isOpen: boolean;
@@ -17,30 +14,32 @@ interface CreateLobbyModalProps {
 }
 
 export const CreateLobbyModal = ({ isOpen, onClose, onSuccess }: CreateLobbyModalProps) => {
-  const [formData, setFormData] = useState<CreateLobbyFormData>({
-    name: '',
-    maxPlayers: 4
-  });
+  const [name, setName] = useState('');
+  const [maxPlayers, setMaxPlayers] = useState(4);
   
   const { createLobby, loading, error } = useCreateLobby();
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     
-    const response = await createLobby(formData);
+    const response = await createLobby({ name, maxPlayers });
     if (response?.success && response.data) {
       onSuccess(response.data.pin);
       onClose();
       // Reset form
-      setFormData({ name: '', maxPlayers: 4 });
+      setName('');
+      setMaxPlayers(4);
     }
   };
 
   const handleClose = () => {
     onClose();
-    // Reset form
-    setFormData({ name: '', maxPlayers: 4 });
+    setName('');
+    setMaxPlayers(4);
   };
+
+  const handleInputChange = (e: ChangeEvent<HTMLInputElement>) =>
+    setName(e.target.value)
 
   if (!isOpen) return null;
 
@@ -57,47 +56,41 @@ export const CreateLobbyModal = ({ isOpen, onClose, onSuccess }: CreateLobbyModa
     }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
         <Text weight="1" style={{ fontSize: '20px' }}>Create Lobby</Text>
-        <Button mode="plain" onClick={handleClose}>✕</Button>
+        <Button mode="outline" onClick={handleClose}>✕</Button>
       </div>
 
       <form onSubmit={handleSubmit}>
-        <Section>
-          <Cell>
-            <div style={{ width: '100%' }}>
-              <Text weight="2" style={{ marginBottom: '8px', display: 'block' }}>
-                Lobby Name
-              </Text>
-              <Input
-                placeholder="Enter lobby name"
-                value={formData.name}
-                onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
-                required
-                style={{ width: '100%' }}
-              />
-            </div>
-          </Cell>
+        <div style={{ width: '100%' }}>
+          <Text weight="2" style={{ marginBottom: '8px', display: 'block' }}>
+            Lobby Name
+          </Text>
+          <Input
+            placeholder="Enter lobby name"
+            value={name}
+            onChange={handleInputChange}
+            required
+            style={{ width: '100%' }}
+          />
+        </div>
 
-          <Cell>
-            <div style={{ width: '100%' }}>
-              <Text weight="2" style={{ marginBottom: '8px', display: 'block' }}>
-                Max Players: {formData.maxPlayers}
-              </Text>
-              <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-                {[2, 3, 4, 5, 6].map(num => (
-                  <Button
-                    key={num}
-                    type="button"
-                    mode={formData.maxPlayers === num ? 'filled' : 'outline'}
-                    size="s"
-                    onClick={() => setFormData(prev => ({ ...prev, maxPlayers: num }))}
-                  >
-                    {num}
-                  </Button>
-                ))}
-              </div>
-            </div>
-          </Cell>
-        </Section>
+        <div style={{ width: '100%', marginTop: '16px' }}>
+          <Text weight="2" style={{ marginBottom: '8px', display: 'block' }}>
+            Max Players: {maxPlayers}
+          </Text>
+          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+            {[2, 3, 4, 5, 6].map(num => (
+              <Button
+                key={num}
+                type="button"
+                mode={maxPlayers === num ? 'filled' : 'outline'}
+                size="s"
+                onClick={() => setMaxPlayers(num)}
+              >
+                {num}
+              </Button>
+            ))}
+          </div>
+        </div>
 
         {error && (
           <div style={{ margin: '16px 0' }}>

@@ -47,7 +47,14 @@ export const LobbyList = ({ onJoinLobby }: LobbyListProps) => {
   return (
     <Section
       header={
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <div 
+        style={{ 
+          display: 'flex', 
+          justifyContent: 'space-between', 
+          alignItems: 'center', 
+          padding: '8px 24px',
+          borderBottom: '2px solid var(--tgui--outline)'
+        }}>
           <Text weight="2">Available Lobbies ({lobbies.length})</Text>
           <Button
             mode="outline"

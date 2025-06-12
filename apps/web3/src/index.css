@@ -50,3 +50,12 @@ body {
   margin: 0;
   -webkit-overflow-scrolling: touch !important;
 }
+
+* {
+  font-family: var(--tgui--font-family);
+  box-sizing: border-box;
+}
+
+input {
+  font-family: var(--tgui--font-family);
+}

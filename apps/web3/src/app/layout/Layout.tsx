@@ -13,7 +13,7 @@ export const Layout: FC = () => {
     <>
       <FixedLayout
         vertical={"top"}
-        style={{ padding: 16, display: "flex", justifyContent: "flex-end" }}
+        style={{ padding: 16, display: "flex", justifyContent: "flex-end", zIndex: 100 }}
       >
         <UserAvatar withUsername />
       </FixedLayout>

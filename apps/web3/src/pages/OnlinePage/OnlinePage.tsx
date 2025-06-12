@@ -25,13 +25,10 @@ const OnlinePage = memo(() => {
   };
 
   return (
-    <>
-      <div style={{ padding: '16px', textAlign: 'center', marginBottom: '16px' }}>
-        <Text weight="1" style={{ fontSize: '24px', marginBottom: '8px' }}>
-          Online Game
-        </Text>
-        <Text style={{ color: 'var(--tg-theme-hint-color)' }}>
-          Create or join a lobby to play with friends
+    <div style={{ display: 'flex', flexDirection: 'column' }}>
+      <div style={{ padding: '16px', height: '74px', display: 'flex', alignItems: 'center' }}>
+        <Text weight="1" style={{ fontSize: '24px' }}>
+          Lobbies
         </Text>
       </div>
 
@@ -55,7 +52,7 @@ const OnlinePage = memo(() => {
         onClose={handleCloseModal}
         onSuccess={handleLobbyCreated}
       />
-    </>
+    </div>
   );
 });
 
