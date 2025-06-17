@@ -12,7 +12,7 @@ interface State {
 
 const ERROR_TIMEOUT = 3000;
 
-class ErrorBoundary extends Component<Props, State> {
+class GameErrorBoundary extends Component<Props, State> {
   private timeoutId: NodeJS.Timeout | null = null;
 
   public state: State = {
@@ -89,4 +89,4 @@ class ErrorBoundary extends Component<Props, State> {
 
 const dispatchErrorForBoundary = (e: Error) => window.dispatchEvent(new ErrorEvent('error', { error: e }));
 
-export { ErrorBoundary, dispatchErrorForBoundary }; 
+export { GameErrorBoundary, dispatchErrorForBoundary };

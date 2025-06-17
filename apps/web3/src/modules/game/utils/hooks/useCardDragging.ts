@@ -6,7 +6,7 @@ import { useGame } from "@/modules/game/utils/hooks/useGame.ts";
 import { usePlayerUserName } from "@/modules/game/utils/hooks/usePlayerUserName.ts";
 import { checkDOMReactContainsPoint } from "@/modules/game/utils/lib/utils.ts";
 import { range } from "@telegram-apps/telegram-ui/dist/helpers/array";
-import { dispatchErrorForBoundary } from "../../components/ErrorBoundary/ErrorBoundary";
+import { dispatchErrorForBoundary } from "../../components/ErrorBoundary/GameErrorBoundary.tsx";
 
 const useCardDragging = () => {
   /* INIT DATA */
