@@ -7,7 +7,7 @@ import { useNavigate } from "react-router-dom";
 
 const TopGamePanel = memo(() => {
   const { game, updateGame } = useGame();
-  const userName = usePlayerUserName();
+  const { username } = useTelegramInitUserData();
   const navigate = useNavigate();
 
   const handleResign = useCallback(() => {

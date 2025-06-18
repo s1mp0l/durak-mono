@@ -3,10 +3,10 @@ import { throttle } from "@telegram-apps/telegram-ui/dist/helpers/fuctions";
 import s from "@/modules/game/components/PlayerHand/PlayerHand.module.scss";
 import { TABLE_TOP_CONTAINER_ID } from "@/modules/game/utils/lib/constants.ts";
 import { useGame } from "@/modules/game/utils/hooks/useGame.ts";
-import { usePlayerUserName } from "@/modules/game/utils/hooks/usePlayerUserName.ts";
 import { checkDOMReactContainsPoint } from "@/modules/game/utils/lib/utils.ts";
 import { range } from "@telegram-apps/telegram-ui/dist/helpers/array";
 import { dispatchErrorForBoundary } from "../../components/ErrorBoundary/GameErrorBoundary.tsx";
+import { useTelegramInitUserData } from "@/shared/hooks/useTelegramInitData.ts";
 
 const useCardDragging = () => {
   /* INIT DATA */
@@ -21,7 +21,7 @@ const useCardDragging = () => {
 
   const { game, updateGame } = useGame();
 
-  const username = usePlayerUserName();
+  const { username } = useTelegramInitUserData();
 
   const player = game.getPlayer(username);
 
@@ -139,7 +139,7 @@ const useCardDragging = () => {
 
   /* EVENT HANDLERS */
   const handlePointerDown: PointerEventHandler<HTMLImageElement> = (e) => {
-    if (e.pointerType === 'mouse' && e.button !== 0) {
+    if (e.pointerType === "mouse" && e.button !== 0) {
       return;
     }
 
@@ -149,7 +149,7 @@ const useCardDragging = () => {
   };
 
   const handlePointerMove: PointerEventHandler<HTMLImageElement> = throttle((e) => {
-    if (e.pointerType === 'mouse' && !isMouseDown) {
+    if (e.pointerType === "mouse" && !isMouseDown) {
       return;
     }
 
@@ -157,7 +157,7 @@ const useCardDragging = () => {
   }, 20);
 
   const handlePointerUp: PointerEventHandler<HTMLImageElement> = (e) => {
-    if (e.pointerType === 'mouse' && e.button !== 0) {
+    if (e.pointerType === "mouse" && e.button !== 0) {
       return;
     }
 

@@ -9,7 +9,7 @@ import { CardDeck } from "@/modules/game/components/CardDeck/CardDeck.tsx";
 
 const CardsField = () => {
   const { game } = useGame();
-  const username = usePlayerUserName();
+  const { username } = useTelegramInitUserData();
   const player = game.getPlayer(username);
 
   const opponentsNames = Array.from(game.players.keys())

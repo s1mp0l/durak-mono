@@ -1,14 +1,16 @@
-import { useContext } from "react";
-import { GameContext } from "@/modules/game/utils/context/GameContext.tsx";
+import { useGameContext } from "@/modules/game/providers/GameContext.tsx";
 
-/* TODO TEMP SOLUTION TO CONTROL RERENDER */
+/**
+ * Hook for accessing game state and operations
+ * Uses the new service-based architecture
+ */
 const useGame = () => {
-  const { game, updateGame } = useContext(GameContext);
-  if (!game) {
-    throw new Error("Game Context is empty, something went wrong");
-  }
+  const context = useGameContext();
 
-  return { game, updateGame };
+  return {
+    gameService: context.gameService,
+    lobbyPin: context.lobbyPin,
+  };
 };
 
 export {

@@ -1,7 +1,7 @@
 import type { ComponentType, JSX } from "react";
 import { GreetingPage } from "@/pages/GreetingPage/GreetingPage.tsx";
 import { IndexPage } from "@/pages/demo/IndexPage/IndexPage.tsx";
-import { GamePage } from "@/pages/GamePage/GamePage.tsx";
+import { OnlineGamePage } from "@/pages/OnlineGamePage/OnlineGamePage.tsx";
 import { OnlinePage } from "@/pages/OnlinePage/OnlinePage.tsx";
 import { InitDataPage } from "@/pages/demo/InitDataPage/InitDataPage.tsx";
 import { ThemeParamsPage } from "@/pages/demo/ThemeParamsPage/ThemeParamsPage.tsx";
@@ -34,6 +34,6 @@ export const routes: Route[] = [
 ];
 
 export const routesNoLayout: Route[] = [
-  { path: "/offline", Component: GamePage },
-  { path: "/game/:pin", Component: GamePage },
+  { path: "/offline", Component: OnlineGamePage },
+  { path: "/game/:pin", Component: OnlineGamePage },
 ];

@@ -16,7 +16,7 @@ import { Navigate, Route, Router, Routes } from "react-router-dom";
 
 import { routes, routesNoLayout } from "@/app/navigation/routes.tsx";
 import { Layout } from "@/app/layout/Layout.tsx";
-import { GameProvider } from "@/modules/game/context/GameContext";
+import { WebSocketProvider } from "@/shared/contexts/WebSocketContext";
 
 export const App: FC = () => {
   const lp = useLaunchParams();
@@ -55,7 +55,7 @@ export const App: FC = () => {
       appearance={miniApp.isDark ? "dark" : "light"}
       platform={["macos", "ios"].includes(lp.platform) ? "ios" : "base"}
     >
-      <GameProvider>
+      <WebSocketProvider>
         <Router location={location} navigator={reactNavigator}>
           <Routes>
             <Route path={"/"} element={<Layout />}>
@@ -67,7 +67,7 @@ export const App: FC = () => {
             {routesNoLayout.map((route) => <Route key={`route ${route.path}`} {...route} />)}
           </Routes>
         </Router>
-      </GameProvider>
+      </WebSocketProvider>
     </AppRoot>
   );
 };
