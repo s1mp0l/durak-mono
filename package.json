@@ -20,11 +20,21 @@
        "clean": "yarn workspaces run clean",
        "dev:web3": "yarn workspace @durachok/web3 dev",
        "dev:web3-server": "yarn workspace @durachok/web3-server dev",
-       "build:all": "yarn workspaces run build"
+       "build:all": "yarn workspaces run build",
+       "lint": "eslint . --ext .js,.jsx,.ts,.tsx --ignore-path .gitignore",
+       "lint:fix": "eslint . --ext .js,.jsx,.ts,.tsx --ignore-path .gitignore --fix"
     },
     "private": true,
     "workspaces": [
         "apps/*",
         "packages/*"
-    ]
+    ],
+    "devDependencies": {
+        "@eslint/js": "^9.2.0",
+        "@typescript-eslint/eslint-plugin": "^7.8.0",
+        "@typescript-eslint/parser": "^7.8.0",
+        "eslint": "^8.57.0",
+        "eslint-plugin-react": "^7.34.1",
+        "eslint-plugin-react-hooks": "^4.6.0"
+    }
 }

@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+*/node_modules/
+
+# Build outputs
+dist/
+build/
+*/dist/
+*/build/
+
+# Generated files
+*.d.ts
+dist/
+*/dist/
+
+# Config files that don't need linting
+*.config.js
+*.config.ts
+vite.config.*
+vitest.config.*
+
+# Lock files
+yarn.lock
+package-lock.json
+
+# Logs
+*.log
+
+# Coverage
+coverage/
+
+# Environment files
+.env*
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db 
