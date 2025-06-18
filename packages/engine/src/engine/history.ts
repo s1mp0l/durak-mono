@@ -1,4 +1,4 @@
-import type {Action, GameState} from "durak-transport/src/schemas/game";
+import type { GameState, PlayerAction } from "durak-transport";
 
 import InvalidHistoryState from "./errors/InvalidHistoryState";
 
@@ -7,116 +7,121 @@ import InvalidHistoryState from "./errors/InvalidHistoryState";
  * interactions within a game so it can later be recalled or re-created.
  * */
 export class HistoryNode {
-    /**
-     * Array of actions that are stored in the current HistoryNode
-     * */
-    private _actions: Action[];
+  /**
+   * Array of actions that are stored in the current HistoryNode
+   * */
+  private _actions: PlayerAction[];
 
-    /**
-     * This is used as a flag for external callers to determine whether or not the
-     * node has no more new events to come in.
-     * */
-    private _finalised: boolean;
+  /**
+   * This is used as a flag for external callers to determine whether or not the
+   * node has no more new events to come in.
+   * */
+  private _finalised: boolean;
 
-    /**
-     * HistoryNode constructor
-     * */
-    constructor(actions: Action[] | null, finalised: boolean = false) {
-        this._actions = Array.isArray(actions) ? actions : [];
-        this._finalised = finalised;
+  /**
+   * HistoryNode constructor
+   * */
+  constructor(actions: PlayerAction[] | null, finalised: boolean = false) {
+    this._actions = Array.isArray(actions) ? actions : [];
+    this._finalised = finalised;
+  }
+
+  /**
+   * Setter method for the node's actions parameter.
+   * */
+  set actions(value: PlayerAction[]) {
+    this._actions = value;
+  }
+
+  /**
+   * Getter method for the node's actions parameter.
+   * */
+  get actions(): PlayerAction[] {
+    return this._actions;
+  }
+
+  /**
+   * Setter method for the node's finalised parameter.
+   *
+   * @param {boolean} value - Set the finalised value for the HistoryNode.
+   * */
+  set finalised(value: boolean) {
+    this._finalised = value;
+  }
+
+  /**
+   * Getter method for the node's finalised parameter.
+   *
+   * @return {boolean} Whether or not the HistoryNode has been finalised.
+   * */
+  get finalised(): boolean {
+    return this._finalised;
+  }
+
+  /**
+   * Method to add an action to the current node.
+   *
+   * @param {PlayerAction} action - The action to be added to the HistoryNode.
+   * */
+  addAction(action: PlayerAction) {
+    if (this.finalised) {
+      throw new InvalidHistoryState(
+        "Can't add Action to HistoryNode that's been finalised.",
+      );
     }
 
-    /**
-     * Setter method for the node's actions parameter.
-     * */
-    set actions(value: Action[]) {
-        this._actions = value;
+    this._actions.push(action);
+  }
+
+  /**
+   * Setter method for the node's actions parameter.
+   * */
+  findAction<T extends PlayerAction["type"]>(
+    type: T,
+  ): (PlayerAction & { type: T })[] {
+    return this._actions.filter((action) => action.type === type) as (PlayerAction & {
+      type: T;
+    })[];
+  }
+
+  /**
+   * Method to return the length of the current node. This might be used to summarise
+   * multiple recorded actions into a single batch or a 'transient event'
+   *
+   * @return {number} Returns the total length of all of the actions in this history node
+   * */
+  getSize(): number {
+    return this._actions.length;
+  }
+
+  /**
+   * Method to remove the last action of the current node.
+   * */
+  removeLast() {
+    if (this._actions.length === 0) {
+      return;
     }
 
-    /**
-     * Getter method for the node's actions parameter.
-     * */
-    get actions(): Action[] {
-        return this._actions;
-    }
+    this._actions.pop();
+  }
 
-    /**
-     * Setter method for the node's finalised parameter.
-     *
-     * @param {boolean} value - Set the finalised value for the HistoryNode.
-     * */
-    set finalised(value: boolean) {
-        this._finalised = value;
-    }
-
-    /**
-     * Getter method for the node's finalised parameter.
-     *
-     * @return {boolean} Whether or not the HistoryNode has been finalised.
-     * */
-    get finalised(): boolean {
-        return this._finalised;
-    }
-
-    /**
-     * Method to add an action to the current node.
-     *
-     * @param {Action} action - The action to be added to the HistoryNode.
-     * */
-    addAction(action: Action) {
-        if (this.finalised)
-            throw new InvalidHistoryState(
-                "Can't add Action to HistoryNode that's been finalised.",
-            );
-
-        this._actions.push(action);
-    }
-
-    /**
-     * Setter method for the node's actions parameter.
-     * */
-    findAction<T extends Action["type"]>(type: T): (Action & { type: T })[] {
-        return this._actions.filter(
-            (action) => action.type === type,
-        ) as (Action & { type: T })[];
-    }
-
-    /**
-     * Method to return the length of the current node. This might be used to summarise
-     * multiple recorded actions into a single batch or a 'transient event'
-     *
-     * @return {number} Returns the total length of all of the actions in this history node
-     * */
-    getSize(): number {
-        return this._actions.length;
-    }
-
-    /**
-     * Method to remove the last action of the current node.
-     * */
-    removeLast() {
-        if (this._actions.length === 0) return;
-
-        this._actions.pop();
-    }
-
-    /**
-     * This method is used to serialize the object. This will essentially convert
-     * the HistoryNode object into JSON.
-     *
-     * @return {Action[]} the serialized version of the history.
-     * */
-    serialize(): { actions: Action[]; finalised: boolean } {
-        return {
-            actions: this._actions,
-            finalised: this.finalised,
-        };
-    }
+  /**
+   * This method is used to serialize the object. This will essentially convert
+   * the HistoryNode object into JSON.
+   *
+   * @return {PlayerAction[]} the serialized version of the history.
+   * */
+  serialize(): { actions: PlayerAction[]; finalised: boolean } {
+    return {
+      actions: this._actions,
+      finalised: this.finalised,
+    };
+  }
 }
 
 export type HistoryState = {
-    initialState: GameState | null;
-    nodes: { actions: Action[]; finalised: boolean }[];
+  initialState: GameState | null;
+  nodes: { actions: PlayerAction[]; finalised: boolean }[];
 };
 
 /**
@@ -125,110 +130,118 @@ export type HistoryState = {
  * interactions within a game so it can later be recalled or re-created.
  * */
 export class History {
-    private readonly initialState: GameState;
-    private readonly nodes: HistoryNode[];
+  private readonly initialState: GameState;
+  private readonly nodes: HistoryNode[];
 
-    /**
-     * History class constructor
-     *
-     * @param {GameState} initialState - The initial state of the game so that
-     *                    the game can be re-created from the initial state.
-     * @param {?HistoryNode[]} nodes - The history nodes of the previous history
-     * */
-    constructor(
-        initialState: GameState,
-        nodes: { actions: Action[]; finalised: boolean }[] | null,
-    ) {
-        this.initialState = initialState;
-        this.nodes = Array.isArray(nodes)
-            ? nodes.map((node) => new HistoryNode(node.actions, node.finalised))
-            : [];
+  /**
+   * History class constructor
+   *
+   * @param {GameState} initialState - The initial state of the game so that
+   *                    the game can be re-created from the initial state.
+   * @param {?HistoryNode[]} nodes - The history nodes of the previous history
+   * */
+  constructor(
+    initialState: GameState,
+    nodes: { actions: PlayerAction[]; finalised: boolean }[] | null,
+  ) {
+    this.initialState = initialState;
+    this.nodes = Array.isArray(nodes)
+      ? nodes.map((node) => new HistoryNode(node.actions, node.finalised))
+      : [];
+  }
+
+  /**
+   * Method to add a history node to the history.
+   *
+   * @param {PlayerAction | null} begin - Optional initial history entry for the current to start
+   * the node off. This parameter is optional and does not need to be utilised.
+   *
+   * */
+  createNode(begin: PlayerAction | null) {
+    const nodes = [];
+
+    // We might have to declare the previous node as finalised
+    const prevNode = this.getLastNode();
+    if (prevNode !== null) {
+      prevNode.finalised = true;
     }
 
-    /**
-     * Method to add a history node to the history.
-     *
-     * @param {Action | null} begin - Optional initial history entry for the current to start
-     * the node off. This parameter is optional and does not need to be utilised.
-     *
-     * */
-    createNode(begin: Action | null) {
-        const nodes = [];
-
-        // We might have to declare the previous node as finalised
-        const prevNode = this.getLastNode();
-        if (prevNode !== null) prevNode.finalised = true;
-
-        // Add the initial node to the HistoryNode (if provided)
-        if (begin !== null) nodes.push(begin);
-
-        this.nodes.push(new HistoryNode(nodes));
+    // Add the initial node to the HistoryNode (if provided)
+    if (begin !== null) {
+      nodes.push(begin);
     }
 
-    /**
-     * Method to an entry to the most recent history node. If no node currently
-     * exists in the history object, the method will throw an exception as it expects
-     * that at least one {@see HistoryNode} exists.
-     *
-     * @param {Action} action - The action that is to be added.
-     * @throws {InvalidHistoryState} If no HistoryNode exists in the current object
-     * */
-    addEntry(action: Action) {
-        if (this.nodes.length === 0) {
-            throw new InvalidHistoryState(
-                "Cannot add entry when no nodes exist.",
-            );
-        }
+    this.nodes.push(new HistoryNode(nodes));
+  }
 
-        const node = this.getLastNode()!;
-        node.addAction(action);
+  /**
+   * Method to an entry to the most recent history node. If no node currently
+   * exists in the history object, the method will throw an exception as it expects
+   * that at least one {@see HistoryNode} exists.
+   *
+   * @param {PlayerAction} action - The action that is to be added.
+   * @throws {InvalidHistoryState} If no HistoryNode exists in the current object
+   * */
+  addEntry(action: PlayerAction) {
+    if (this.nodes.length === 0) {
+      throw new InvalidHistoryState("Cannot add entry when no nodes exist.");
     }
 
-    /**
-     * Method to remove the last added node to the history. If no nodes are currently within
-     * the history, no action is performed.
-     * */
-    removeLastNode() {
-        if (this.nodes.length === 0) return;
+    const node = this.getLastNode()!;
+    node.addAction(action);
+  }
 
-        this.nodes.pop();
+  /**
+   * Method to remove the last added node to the history. If no nodes are currently within
+   * the history, no action is performed.
+   * */
+  removeLastNode() {
+    if (this.nodes.length === 0) {
+      return;
     }
 
-    /**
-     * Method to get the last node {@see HistoryNode} of the History object.
-     * */
-    getLastNode(): HistoryNode | null {
-        if (this.nodes.length === 0) return null;
+    this.nodes.pop();
+  }
 
-        return this.nodes[this.nodes.length - 1];
+  /**
+   * Method to get the last node {@see HistoryNode} of the History object.
+   * */
+  getLastNode(): HistoryNode | null {
+    if (this.nodes.length === 0) {
+      return null;
     }
 
-    /**
-     * Method to get all nodes {@see HistoryNode} of the History object.
-     * */
-    getAllNodes(): HistoryNode[] | null {
-        if (this.nodes.length === 0) return null;
+    return this.nodes[this.nodes.length - 1];
+  }
 
-        return this.nodes;
+  /**
+   * Method to get all nodes {@see HistoryNode} of the History object.
+   * */
+  getAllNodes(): HistoryNode[] | null {
+    if (this.nodes.length === 0) {
+      return null;
     }
 
-    /**
-     * Method to get initial size of the deck (at the start of the game).
-     * */
-    getInitialDeckSize(): number {
-        return this.initialState.deck.length;
-    }
+    return this.nodes;
+  }
 
-    /**
-     * This method is used to serialize the object. This will essentially convert
-     * the history object into JSON.
-     *
-     * @return {HistoryState} the serialized version of the history.
-     * */
-    serialize(): HistoryState {
-        return {
-            initialState: this.initialState,
-            nodes: this.nodes.map((node) => node.serialize()),
-        };
-    }
+  /**
+   * Method to get initial size of the deck (at the start of the game).
+   * */
+  getInitialDeckSize(): number {
+    return this.initialState.deck.length;
+  }
+
+  /**
+   * This method is used to serialize the object. This will essentially convert
+   * the history object into JSON.
+   *
+   * @return {HistoryState} the serialized version of the history.
+   * */
+  serialize(): HistoryState {
+    return {
+      initialState: this.initialState,
+      nodes: this.nodes.map((node) => node.serialize()),
+    };
+  }
 }

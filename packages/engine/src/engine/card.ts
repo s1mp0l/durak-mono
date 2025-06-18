@@ -1,6 +1,6 @@
-import type {Card} from "durak-transport/src/schemas/game";
+import type { Card } from "durak-transport";
 
-import {CardNumerics, CardSuits} from "./consts";
+import { CardNumerics, CardSuits } from "./consts";
 
 /**
  * Converts the card to a string.
@@ -10,22 +10,22 @@ import {CardNumerics, CardSuits} from "./consts";
  * @throws Error if the card is invalid.
  */
 export function cardFromString(card: string): Card {
-    const suit = card.substring(card.length - 1);
-    const rawNumeric = card.substring(0, card.length - 1);
+  const suit = card.substring(card.length - 1);
+  const rawNumeric = card.substring(0, card.length - 1);
 
-    if (!Object.keys(CardSuits).includes(suit)) {
-        throw new Error("Invalid card suit.");
-    }
+  if (!Object.keys(CardSuits).includes(suit)) {
+    throw new Error("Invalid card suit.");
+  }
 
-    if (!CardNumerics.includes(rawNumeric)) {
-        throw new Error("Invalid card numeric.");
-    }
+  if (!CardNumerics.includes(rawNumeric)) {
+    throw new Error("Invalid card numeric.");
+  }
 
-    return {
-        value: CardNumerics.indexOf(rawNumeric) + 2,
-        suit,
-        card,
-    };
+  return {
+    value: CardNumerics.indexOf(rawNumeric) + 2,
+    suit,
+    card,
+  };
 }
 
 /**
@@ -35,11 +35,7 @@ export function cardFromString(card: string): Card {
  * @param {boolean} short - Whether the deck is short or not
  * */
 export function generateCardDeck(short = false): string[] {
-    return CardNumerics.slice(short ? 4 : 0, CardNumerics.length)
-        .map((label) => {
-            return Object.keys(CardSuits).map((suit) => {
-                return `${label}${suit}`;
-            });
-        })
-        .flat();
+  return CardNumerics.slice(short ? 4 : 0, CardNumerics.length)
+    .map((label) => Object.keys(CardSuits).map((suit) => `${label}${suit}`))
+    .flat();
 }

@@ -1,11 +1,17 @@
 import { memo } from "react";
-import { useGame } from "@/modules/game/utils/hooks/useGame.ts";
+import { useGameContext } from "@/modules/game/providers/GameContext.tsx";
 import s from "./TableTop.module.css";
 import { TableTopCard } from "@/modules/game/components/Cards/TableTopCard/TableTopCard.tsx";
 import { TABLE_TOP_CONTAINER_ID } from "@/modules/game/utils/lib/constants.ts";
 
 const TableTop = memo(() => {
-  const { game } = useGame();
+  const { gameService } = useGameContext();
+
+  const game = gameService?.getGame();
+
+  if (!game) {
+    return null;
+  }
   const tableTopCardsMap = game.tableTop;
   const attackingCards = Array.from(tableTopCardsMap.keys());
   const coverCards = Array.from(tableTopCardsMap.values());

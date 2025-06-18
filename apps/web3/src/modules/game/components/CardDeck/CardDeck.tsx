@@ -1,10 +1,16 @@
-import { useGame } from "@/modules/game/utils/hooks/useGame.ts";
+import { useGameContext } from "@/modules/game/providers/GameContext.tsx";
 import { PlayingCard } from "@/modules/game/components/Cards/PlayingCard/PlayingCard.tsx";
 import s from "./CardDeck.module.css";
 import { StaticBackCard } from "@/modules/game/components/Cards/StaticBackCard/StaticBackCard.tsx";
 
 const CardDeck = () => {
-  const { game } = useGame();
+  const { gameService } = useGameContext();
+
+  const game = gameService?.getGame();
+
+  if (!game) {
+    return null;
+  }
   // Slice as last card is same as trump
   const deck = game.deck.slice(0, -1);
   const trump = game.deck.at(-1);

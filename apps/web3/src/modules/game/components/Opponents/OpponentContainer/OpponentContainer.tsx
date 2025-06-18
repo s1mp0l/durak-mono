@@ -2,7 +2,7 @@ import { memo } from "react";
 import { OpponentHand } from "@/modules/game/components/Opponents/OpponentHand/OpponentHand.tsx";
 import s from "./OpponentContainer.module.css";
 import { clsx } from "clsx";
-import { useGame } from "@/modules/game/utils/hooks/useGame.ts";
+import { useGameContext } from "@/modules/game/providers/GameContext.tsx";
 
 interface IOpponentContainerProps {
   playerName: string;
@@ -11,7 +11,13 @@ interface IOpponentContainerProps {
 const OpponentContainer = memo<IOpponentContainerProps>(({
   playerName,
 }) => {
-  const { game } = useGame();
+  const { gameService } = useGameContext();
+
+  const game = gameService?.getGame();
+
+  if (!game) {
+    return null;
+  }
   const player = game.getPlayer(playerName);
   const isAttacking = player.action === "attack";
   const isDefending = player.action === "defend";

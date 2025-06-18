@@ -1,11 +1,17 @@
 import { memo } from "react";
-import { useGame } from "@/modules/game/utils/hooks/useGame.ts";
+import { useGameContext } from "@/modules/game/providers/GameContext.tsx";
 import s from "./BottomGamePanel.module.css";
-import {useTelegramInitUserData} from "@/shared/hooks/useTelegramInitData.ts";
+import { useTelegramInitUserData } from "@/shared/hooks/useTelegramInitData.ts";
 
 const BottomGamePanel = memo(() => {
-  const { game } = useGame();
+  const { gameService } = useGameContext();
   const { username } = useTelegramInitUserData();
+
+  const game = gameService?.getGame();
+
+  if (!game) {
+    return null;
+  }
   const player = game.getPlayer(username);
 
   return (

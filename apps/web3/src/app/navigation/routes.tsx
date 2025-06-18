@@ -7,6 +7,7 @@ import { InitDataPage } from "@/pages/demo/InitDataPage/InitDataPage.tsx";
 import { ThemeParamsPage } from "@/pages/demo/ThemeParamsPage/ThemeParamsPage.tsx";
 import { LaunchParamsPage } from "@/pages/demo/LaunchParamsPage/LaunchParamsPage.tsx";
 import { TONConnectPage } from "@/pages/demo/TONConnectPage/TONConnectPage.tsx";
+import { OfflineGamePage } from "@/pages/OfflineGamePage/OfflineGamePage.tsx";
 
 interface Route {
   index?: boolean;
@@ -24,8 +25,16 @@ export const routes: Route[] = [
   // TODO DROP
   { path: "/demo", Component: IndexPage },
   { path: "/demo/init-data", Component: InitDataPage, title: "Init Data" },
-  { path: "/demo/theme-params", Component: ThemeParamsPage, title: "Theme Params" },
-  { path: "/demo/launch-params", Component: LaunchParamsPage, title: "Launch Params" },
+  {
+    path: "/demo/theme-params",
+    Component: ThemeParamsPage,
+    title: "Theme Params",
+  },
+  {
+    path: "/demo/launch-params",
+    Component: LaunchParamsPage,
+    title: "Launch Params",
+  },
   {
     path: "/demo/ton-connect",
     Component: TONConnectPage,
@@ -34,6 +43,6 @@ export const routes: Route[] = [
 ];
 
 export const routesNoLayout: Route[] = [
-  { path: "/offline", Component: OnlineGamePage },
+  { path: "/offline", Component: OfflineGamePage },
   { path: "/game/:pin", Component: OnlineGamePage },
 ];

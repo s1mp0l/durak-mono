@@ -37,7 +37,60 @@ export interface PassAction {
   player: string;
 }
 
-export type PlayerAction = PlaceAction | CoverAction | ForfeitAction | PassAction;
+// Additional engine actions
+export interface StartAction {
+  type: "start";
+  actors: {
+    defender: string;
+    attacker: string;
+  };
+}
+
+export interface VictoryAction {
+  type: "victory";
+}
+
+export interface NewRoundAction {
+  type: "new_round";
+  actors: {
+    defender: string;
+    attacker: string;
+  };
+}
+
+export interface ExitAction {
+  type: "exit";
+  player: string;
+}
+
+export interface PickupAction {
+  type: "pickup";
+  cards: string[];
+  player: string;
+}
+
+export interface VisibleAction {
+  type: "visible";
+  cards: string[];
+}
+
+export interface HiddenAction {
+  type: "hidden";
+  size: number;
+}
+
+export type PlayerAction =
+  | PlaceAction
+  | CoverAction
+  | ForfeitAction
+  | PassAction
+  | StartAction
+  | VictoryAction
+  | NewRoundAction
+  | ExitAction
+  | PickupAction
+  | VisibleAction
+  | HiddenAction;
 
 // PLAYER MOVES
 
@@ -99,4 +152,4 @@ export interface GameSettings {
   randomisePlayerOrder: boolean;
   shortGameDeck: boolean;
   freeForAll: boolean;
-} 
+}

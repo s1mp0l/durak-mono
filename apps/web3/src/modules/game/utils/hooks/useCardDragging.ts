@@ -2,7 +2,7 @@ import { type PointerEventHandler, useRef, useState } from "react";
 import { throttle } from "@telegram-apps/telegram-ui/dist/helpers/fuctions";
 import s from "@/modules/game/components/PlayerHand/PlayerHand.module.scss";
 import { TABLE_TOP_CONTAINER_ID } from "@/modules/game/utils/lib/constants.ts";
-import { useGame } from "@/modules/game/utils/hooks/useGame.ts";
+import { useGameContext } from "@/modules/game/providers/GameContext.tsx";
 import { checkDOMReactContainsPoint } from "@/modules/game/utils/lib/utils.ts";
 import { range } from "@telegram-apps/telegram-ui/dist/helpers/array";
 import { dispatchErrorForBoundary } from "../../components/ErrorBoundary/GameErrorBoundary.tsx";
@@ -19,10 +19,14 @@ const useCardDragging = () => {
   const [selectedCardInitialPos, setSelectedCardInitialPos] =
     useState<DOMRect | null>(null);
 
-  const { game, updateGame } = useGame();
-
+  const { gameService } = useGameContext();
   const { username } = useTelegramInitUserData();
 
+  const game = gameService?.getGame();
+
+  if (!game) {
+    throw new Error("Game not available");
+  }
   const player = game.getPlayer(username);
 
   const [isMouseDown, setIsMouseDown] = useState(false);
@@ -101,36 +105,40 @@ const useCardDragging = () => {
     }
   };
 
-  const makeDefensiveMove = () => {
+  const makeDefensiveMove = async () => {
     const cardElement = selectedCardRef.current;
-    if (!cardElement) {
+    if (!cardElement || !gameService) {
       return;
     }
 
     let moveSuccessful = false;
-    range(0, 5).forEach((pos) => {
+
+    // Try to cover cards at different positions
+    for (const pos of range(0, 5)) {
       try {
-        game.coverCardOnTableTop(cardElement.id, pos);
-        moveSuccessful = true;
+        const success = await gameService.coverCardOnTableTop(cardElement.id, pos);
+        if (success) {
+          moveSuccessful = true;
+          break;
+        }
       } catch (e: unknown) {
         dispatchErrorForBoundary(e as Error);
       }
-    });
+    }
 
-    if (moveSuccessful) {
-      updateGame();
+    if (!moveSuccessful) {
+      console.warn("Failed to make defensive move");
     }
   };
 
-  const makeAttackingMove = () => {
+  const makeAttackingMove = async () => {
     const cardElement = selectedCardRef.current;
-    if (!cardElement) {
+    if (!cardElement || !gameService) {
       return;
     }
 
     try {
-      game.addCardToTableTop(username, cardElement.id);
-      updateGame();
+      await gameService.addCardToTableTop(username, cardElement.id);
     } catch (e: unknown) {
       dispatchErrorForBoundary(e as Error);
     }
@@ -164,19 +172,23 @@ const useCardDragging = () => {
     setIsMouseDown(false);
     e.currentTarget.releasePointerCapture(e.pointerId);
 
-    try {
-      if (checkIfIsAboveTableTop(e.clientX, e.clientY) && username) {
-        if (player.action === "defend") {
-          makeDefensiveMove();
-        } else {
-          makeAttackingMove();
+    const handleMove = async () => {
+      try {
+        if (checkIfIsAboveTableTop(e.clientX, e.clientY) && username) {
+          if (player.action === "defend") {
+            await makeDefensiveMove();
+          } else {
+            await makeAttackingMove();
+          }
         }
+      } catch (e: unknown) {
+        dispatchErrorForBoundary(e as Error);
+      } finally {
+        resetSelectedCard();
       }
-    } catch (e: unknown) {
-      dispatchErrorForBoundary(e as Error);
-    } finally {
-      resetSelectedCard();
-    }
+    };
+
+    handleMove();
   };
   /* --- */
 

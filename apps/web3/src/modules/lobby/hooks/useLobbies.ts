@@ -1,6 +1,6 @@
-import { useState, useEffect, useCallback } from 'react';
-import { useLobbyClient } from './useLobbyClient';
-import { Lobby, GetLobbiesResponse } from 'durak-transport';
+import { useCallback, useEffect, useState } from "react";
+import { useLobbyClient } from "./useLobbyClient";
+import { GetLobbiesResponse, Lobby } from "durak-transport";
 
 export const useLobbies = () => {
   const [lobbies, setLobbies] = useState<Lobby[]>([]);
@@ -13,12 +13,12 @@ export const useLobbies = () => {
       setLoading(true);
       setError(null);
       const response: GetLobbiesResponse = await client.getLobbies();
-      
+
       // Use lobbies directly from API response
       const apiLobbies = response.data || [];
       setLobbies(apiLobbies);
     } catch (err: any) {
-      setError(err.message || 'Failed to fetch lobbies');
+      setError(err.message || "Failed to fetch lobbies");
     } finally {
       setLoading(false);
     }
@@ -36,6 +36,6 @@ export const useLobbies = () => {
     lobbies,
     loading,
     error,
-    refreshLobbies
+    refreshLobbies,
   };
-}; 
+};
