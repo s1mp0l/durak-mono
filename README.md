@@ -1,19 +1,43 @@
-# Durachok
+# Durak Mono
 
-This is the repository that contains the sources to the Durachok game server, game client and the 
-library that is shared between the two.
+Monorepo for **Durachok** – an online multiplayer version of the Russian card game *Durak*, built as a Telegram Mini App. It contains the React client, a WebSocket/REST lobby server and the shared game engine and protocol packages.
+
+> Status: work in progress (active refactoring). No public demo/deploy URL.
+
+## Features
+
+- Durak game rules implemented in a standalone engine (shared by client and server)
+- Offline mode (play locally) and online mode over WebSockets
+- Lobby system: create and list lobbies, join games
+- Drag-and-drop card interaction, SVG card deck
+- Telegram Mini App integration (init data, theme) with TON Connect wiring
+
+## Tech stack
+
+TypeScript, React 18, Vite, React Router, SCSS/CSS modules, `@telegram-apps/sdk`, TON Connect, Node.js, Express, `ws`, PostgreSQL (`pg`), Vitest, Yarn workspaces, ESLint.
 
 ## Structure
 
-The repository is structured as follows:
+- `apps/web3` – Telegram Mini App client (React + Vite)
+- `apps/web3-server` – lobby REST API + WebSocket game server (Express, ws, PostgreSQL migrations)
+- `packages/engine` – `durak-engine`: game rules/state shared by client and server
+- `packages/transport` – `durak-transport`: shared API types and transport layer
 
-- `packages/web3` - The client for the game, A React application that serves as the client for the game.
-  
-- `packages/server` - The server for the game, A Node.js application that serves as the server for the game.
+## Running locally
 
-- `packages/engine` - The shared library for the game, A TypeScript library that contains the shared code between the client and the server.
+Requirements: Node >= 18.17, Yarn 1.
 
-- `packages/transport` - The shared library for the game, A TypeScript library that contains the shared code between the client and the server.
+```bash
+yarn install
+yarn build                      # builds engine/transport packages (and apps)
 
+# server
+cp apps/web3-server/sample.env apps/web3-server/.env   # fill in DB credentials
+yarn workspace @durachok/web3-server migrate           # apply PostgreSQL migrations
+yarn dev:web3-server
 
-## Installation
+# client
+yarn dev:web3
+```
+
+Lint: `yarn lint`.

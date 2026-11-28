@@ -11,3 +11,12 @@ node_modules/
 # Old sources
 
 old/
+
+# Build output, env, OS junk
+dist/
+build/
+.env
+.env.*
+!sample.env
+.DS_Store
+*.log
